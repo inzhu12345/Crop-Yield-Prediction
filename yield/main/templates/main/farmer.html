@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Фермер болжамы — AgroClimate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7ef;
+            color: #1f2933;
+            min-height: 100vh;
+        }
+
+        header {
+            min-height: 72px;
+            background: linear-gradient(90deg, #ffffff, #edf6e4);
+            border-bottom: 1px solid #d9e6c8;
+            box-shadow: 0 4px 18px rgba(31, 41, 51, 0.08);
+            display: grid;
+            grid-template-columns: 180px 1fr 180px;
+            align-items: center;
+            gap: 18px;
+            padding: 10px 28px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: #2f6f2d;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1f2933;
+            font-weight: 700;
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #e4efd8;
+            color: #2f6f2d;
+        }
+
+        .lang-select {
+            width: 100%;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid #d9e6c8;
+            padding: 0 12px;
+            font-weight: 700;
+            background: white;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 50px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 28px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #d9e6c8;
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 16px 38px rgba(31, 41, 51, 0.08);
+        }
+
+        h1 {
+            font-size: 36px;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        h1 span {
+            color: #4f8f3a;
+        }
+
+        .desc {
+            color: #6b7280;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: #4f8f3a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            border: 1px solid #d9e6c8;
+            border-radius: 14px;
+            padding: 13px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            outline: none;
+            background: #ffffff;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #4f8f3a;
+            box-shadow: 0 0 0 3px rgba(79, 143, 58, 0.15);
+        }
+
+        .btn {
+            width: 100%;
+            border: none;
+            background: #4f8f3a;
+            color: white;
+            padding: 15px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #2f6f2d;
+        }
+
+        .hint {
+            background: #f7fbf2;
+            border: 1px solid #d9e6c8;
+            border-radius: 18px;
+            padding: 18px;
+            color: #6b7280;
+            line-height: 1.7;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #fff8dd, #edf7e7);
+            border: 1px solid #ead58a;
+            border-radius: 24px;
+            padding: 24px;
+            margin-top: 18px;
+        }
+
+        .result-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            font-size: 46px;
+            font-weight: 800;
+            color: #2f6f2d;
+        }
+
+        .unit {
+            font-size: 17px;
+            font-weight: 700;
+            color: #6b7280;
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .mini {
+            background: white;
+            border: 1px solid #d9e6c8;
+            border-radius: 18px;
+            padding: 16px;
+        }
+
+        .mini-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: #6b7280;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .mini-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1f2933;
+        }
+
+        .comparison-box {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 22px;
+            background: #f7fbf2;
+            border: 1px solid #d9e6c8;
+        }
+
+        .comparison-box h3 {
+            margin-bottom: 14px;
+            color: #2f6f2d;
+            font-size: 18px;
+        }
+
+        .compare-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .compare-item b {
+            color: #1f2933;
+            text-align: right;
+        }
+
+        .compare-status {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 14px;
+            background: #edf6e4;
+            font-weight: 800;
+            color: #2f6f2d;
+            line-height: 1.5;
+        }
+
+        .chart-container {
+            margin-top: 18px;
+            height: 230px;
+        }
+
+        .recommendation-box {
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 16px;
+            background: #fff8dd;
+            border: 1px solid #ead58a;
+            color: #6b5a1f;
+            line-height: 1.6;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .ai-item {
+            background: #ffffff;
+            border: 1px solid #d9e6c8;
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .ai-label {
+            font-size: 11px;
+            color: #6b7280;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .ai-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1f2933;
+        }
+
+        @media (max-width: 1000px) {
+            header {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .lang-select {
+                max-width: 260px;
+                margin: 0 auto;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        html {
+            font-size: 18px;
+        }
+
+        body {
+            zoom: 1.15;
+        }
+
+        /* NAVBAR */
+        nav a {
+            font-size: 17px !important;
+            padding: 14px 18px !important;
+        }
+
+        /* ЛОГО */
+        .logo {
+            font-size: 34px !important;
+        }
+
+        .subtitle {
+            font-size: 18px !important;
+        }
+
+        /* ГЛАВНЫЙ TITLE */
+        .hero-title,
+        h1 {
+            font-size: 64px !important;
+            line-height: 1.15 !important;
+        }
+
+        /* ОПИСАНИЕ */
+        .hero-description,
+        p {
+            font-size: 20px !important;
+            line-height: 1.8 !important;
+        }
+
+        /* BUTTON */
+        button,
+        .btn,
+        .hero-buttons a {
+            font-size: 18px !important;
+            padding: 16px 28px !important;
+            border-radius: 16px !important;
+        }
+
+        /* CARDS */
+        .card,
+        .feature-card,
+        .metric-card {
+            padding: 28px !important;
+            border-radius: 24px !important;
+        }
+
+        /* CARD TITLE */
+        .card h3,
+        .feature-card h3 {
+            font-size: 28px !important;
+        }
+
+        /* CARD TEXT */
+        .card p,
+        .feature-card p {
+            font-size: 18px !important;
+        }
+
+        /* METRICS */
+        .metric-value {
+            font-size: 48px !important;
+        }
+
+        .metric-label {
+            font-size: 16px !important;
+        }
+
+        /* SELECT */
+        select {
+            font-size: 18px !important;
+            height: 52px !important;
+            padding: 0 18px !important;
+        }
+
+        /* SECTION TITLE */
+        .section-title,
+        h2 {
+            font-size: 46px !important;
+        }
+
+        /* STEP CARDS */
+        .step-card {
+            padding: 24px !important;
+        }
+
+        .step-card h4 {
+            font-size: 24px !important;
+        }
+
+        .step-card p {
+            font-size: 17px !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🌾 AgroClimate</div>
+
+        <nav>
+            <a href="/" data-i18n="home">Басты бет</a>
+            <a href="/climate/" data-i18n="climate">Құрғақшылық картасы</a>
+            <a href="/yield-map/" data-i18n="yield">Өнім болжамы</a>
+            <a href="/farmer/" class="active" data-i18n="farmer">Фермер есебі</a>
+            <a href="/analytics/" data-i18n="analytics">Графиктер</a>
+        </nav>
+
+        <select id="language-select" class="lang-select">
+            <option value="kk">Қазақша</option>
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+        </select>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <h1>
+                <span data-i18n="farmerTitle1">Фермерге арналған</span><br>
+                <span data-i18n="farmerTitle2">жеке өнімділік болжамы</span>
+            </h1>
+
+            <p class="desc" data-i18n="farmerDesc">
+                Аудан, жыл, егіс көлемі және тыңайтқыш мөлшерін енгізіңіз.
+                Жүйе жаздық бидай өнімділігін, жалпы өнім көлемін және аудандық нормамен салыстыруды есептейді.
+            </p>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label data-i18n="yearLabel">Жыл</label>
+                    <select id="year">
+                        <option value="2023">2023</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026" selected>2026</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="areaLabel">Егіс көлемі, га</label>
+                    <input id="area_ha" type="number" value="100">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="regionLabel">Облыс</label>
+                <select id="region"></select>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="districtLabel">Аудан</label>
+                <select id="district"></select>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>N кг/га</label>
+                    <input id="nitrogen" type="number" value="10">
+                </div>
+
+                <div class="form-group">
+                    <label>P кг/га</label>
+                    <input id="phosphorus" type="number" value="5">
+                </div>
+
+                <div class="form-group">
+                    <label>K кг/га</label>
+                    <input id="potassium" type="number" value="3">
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="npkTotalLabel">NPK жалпы</label>
+                    <input id="npk_total" type="number" value="18" disabled>
+                </div>
+            </div>
+
+            <button class="btn" onclick="runPrediction()" data-i18n="predictButton">
+                Болжам жасау
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="hint" id="empty-result" data-i18n="farmerHint">
+                Мәліметтерді енгізіп, “Болжам жасау” батырмасын басыңыз.
+                Нәтижеде болжамды өнімділік, жалпы өнім көлемі және аудандық нормамен салыстыру көрсетіледі.
+            </div>
+            <div class="comparison-box" style="margin-bottom:20px;">
+                <h3> Болжам қалай есептеледі?</h3>
+
+                <div class="note-box">
+                    Жүйе Machine Learning (XGBoost) моделін қолданады.
+                    Модель Қазақстан бойынша тарихи климаттық,
+                    спутниктік және агрономиялық деректер арқылы үйретілген.
+                </div>
+
+                <div class="factor-card">
+                    <div class="factor-title">Есептеуге әсер ететін негізгі факторлар</div>
+
+                    <div class="factor-row">
+                        <span> Температура</span>
+                        <b>Өнімге әсер етеді</b>
+                    </div>
+
+                    <div class="factor-row">
+                        <span> Жауын-шашын</span>
+                        <b>Ылғал деңгейін анықтайды</b>
+                    </div>
+
+                    <div class="factor-row">
+                        <span> NDVI индексі</span>
+                        <b>Өсімдіктің жағдайын көрсетеді</b>
+                    </div>
+
+                    <div class="factor-row">
+                        <span> SPI индексі</span>
+                        <b>Құрғақшылық деңгейі</b>
+                    </div>
+
+                    <div class="factor-row">
+                        <span> Тыңайтқыш (NPK)</span>
+                        <b>Өнімділікті арттырады</b>
+                    </div>
+
+                    <div class="factor-row">
+                        <span> Топырақ сипаттамалары</span>
+                        <b>Құнарлылықты анықтайды</b>
+                    </div>
+                </div>
+
+                <div class="result-card" style="margin-top:18px;">
+                    <div class="result-label">
+                        Машиналық оқыту формуласы
+                    </div>
+
+                    <div style="
+            font-size:28px;
+            font-weight:800;
+            color:#2f6f2d;
+            margin-top:10px;
+            line-height:1.6;
+        ">
+                        Өнімділік =
+                        XGBoost(Климат + NDVI + SPI + Топырақ + NPK)
+                    </div>
+                </div>
+
+                <div class="recommendation-box" style="margin-top:18px;">
+                    Яғни жүйе сіз енгізген аудан, жыл және тыңайтқыш
+                    мөлшерін Қазақстан бойынша тарихи деректермен салыстырады.
+                    Содан кейін Machine Learning моделі болжамды
+                    өнімділікті автоматты түрде есептейді.
+                </div>
+            </div>
+            <div id="result" style="display:none;">
+
+                <div class="result-card">
+                    <div class="result-label" data-i18n="predictedYieldLabel">
+                        Болжамды өнімділік
+                    </div>
+                    <span class="result-value" id="predicted_yield">-</span>
+                    <span class="unit">ц/га</span>
+                </div>
+
+                <div class="mini-grid">
+                    <div class="mini">
+                        <div class="mini-title" data-i18n="totalYieldLabel">Жалпы өнім</div>
+                        <div class="mini-value" id="total_tons">-</div>
+                    </div>
+
+                    <div class="mini">
+                        <div class="mini-title" data-i18n="levelLabel">Бағалау</div>
+                        <div class="mini-value" id="level">-</div>
+                    </div>
+
+                    <div class="mini">
+                        <div class="mini-title">NPK</div>
+                        <div class="mini-value" id="npk">-</div>
+                    </div>
+
+                    <div class="mini">
+                        <div class="mini-title" data-i18n="districtLabel">Аудан</div>
+                        <div class="mini-value" id="selected_area">-</div>
+                    </div>
+                </div>
+
+                <div class="comparison-box">
+                    <h3 data-i18n="comparisonTitle">Аудандық нормамен салыстыру</h3>
+
+                    <div class="compare-item">
+                        <span data-i18n="yourForecastLabel">Сіздің болжам:</span>
+                        <b id="forecast-compare">-</b>
+                    </div>
+
+                    <div class="compare-item">
+                        <span data-i18n="districtAverageLabel">Аудан орташа мәні:</span>
+                        <b id="district-average">-</b>
+                    </div>
+
+                    <div class="compare-item">
+                        <span data-i18n="differenceLabel">Айырмашылық:</span>
+                        <b id="difference-percent">-</b>
+                    </div>
+
+                    <div class="compare-status" id="comparison-text">-</div>
+
+                    <div class="chart-container">
+                        <canvas id="farmerCompareChart"></canvas>
+                    </div>
+
+                    <div class="recommendation-box" id="recommendation-text">-</div>
+                </div>
+
+                <div class="comparison-box">
+                    <h3 data-i18n="aiAnalysisTitle">AI агроталдау</h3>
+
+                    <div class="ai-grid">
+                        <div class="ai-item">
+                            <div class="ai-label" data-i18n="riskLevelLabel">Тәуекел деңгейі</div>
+                            <div class="ai-value" id="risk-level">-</div>
+                        </div>
+
+                        <div class="ai-item">
+                            <div class="ai-label">SPI</div>
+                            <div class="ai-value" id="spi-value">-</div>
+                        </div>
+
+                        <div class="ai-item">
+                            <div class="ai-label">NDVI</div>
+                            <div class="ai-value" id="ndvi-value">-</div>
+                        </div>
+
+                        <div class="ai-item">
+                            <div class="ai-label" data-i18n="temperatureLabel">Температура</div>
+                            <div class="ai-value" id="temp-value">-</div>
+                        </div>
+
+                        <div class="ai-item">
+                            <div class="ai-label" data-i18n="precipLabel">Жауын-шашын</div>
+                            <div class="ai-value" id="precip-value">-</div>
+                        </div>
+
+                        <div class="ai-item">
+                            <div class="ai-label" data-i18n="previousYieldLabel">Өткен жыл өнімі</div>
+                            <div class="ai-value" id="previous-yield">-</div>
+                        </div>
+
+                        <div class="ai-item">
+                            <div class="ai-label" data-i18n="yearlyChangeLabel">Жылдық өзгеріс</div>
+                            <div class="ai-value" id="yearly-change">-</div>
+                        </div>
+                    </div>
+
+                    <div class="compare-status" id="ai-analysis">-</div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let yieldData = [];
+        let farmerCompareChart = null;
+
+        const farmerTranslations = {
+            kk: {
+                farmerTitle1: "Фермерге арналған",
+                farmerTitle2: "жеке өнімділік болжамы",
+                farmerDesc: "Аудан, жыл, егіс көлемі және тыңайтқыш мөлшерін енгізіңіз. Жүйе жаздық бидай өнімділігін, жалпы өнім көлемін және аудандық нормамен салыстыруды есептейді.",
+                yearLabel: "Жыл",
+                areaLabel: "Егіс көлемі, га",
+                regionLabel: "Облыс",
+                districtLabel: "Аудан",
+                npkTotalLabel: "NPK жалпы",
+                predictButton: "Болжам жасау",
+                farmerHint: "Мәліметтерді енгізіп, “Болжам жасау” батырмасын басыңыз. Нәтижеде болжамды өнімділік, жалпы өнім көлемі және аудандық нормамен салыстыру көрсетіледі.",
+                predictedYieldLabel: "Болжамды өнімділік",
+                totalYieldLabel: "Жалпы өнім",
+                levelLabel: "Бағалау",
+                comparisonTitle: "Аудандық нормамен салыстыру",
+                yourForecastLabel: "Сіздің болжам:",
+                districtAverageLabel: "Аудан орташа мәні:",
+                differenceLabel: "Айырмашылық:",
+                aiAnalysisTitle: "AI агроталдау",
+                riskLevelLabel: "Тәуекел деңгейі",
+                temperatureLabel: "Температура",
+                precipLabel: "Жауын-шашын",
+                previousYieldLabel: "Өткен жыл өнімі",
+                yearlyChangeLabel: "Жылдық өзгеріс",
+                forecast: "Сіздің болжам",
+                average: "Аудан орташа",
+                tonUnit: " т",
+                kgHaUnit: " кг/га",
+                aboveRecommendation: "Ұсыныс: болжам аудандық орташа мәннен жоғары. Қазіргі агротехникалық жағдай жақсы, бірақ өнімді тұрақты сақтау үшін ылғал мен тыңайтқыш балансын бақылау қажет.",
+                belowRecommendation: "Ұсыныс: болжам аудандық орташа мәннен төмен. Құрғақшылық, NDVI немесе тыңайтқыш факторларын қосымша тексеріп, агротехникалық шараларды күшейту ұсынылады.",
+                normalRecommendation: "Ұсыныс: болжам аудандық орташа мәнге жақын. Өнім тұрақты деңгейде, бірақ климаттық тәуекелдерді бақылау маңызды."
+            },
+            ru: {
+                farmerTitle1: "Индивидуальный прогноз",
+                farmerTitle2: "урожайности для фермера",
+                farmerDesc: "Введите район, год, площадь посева и количество удобрений. Система рассчитает урожайность, общий объём продукции и сравнение с районной нормой.",
+                yearLabel: "Год",
+                areaLabel: "Площадь посева, га",
+                regionLabel: "Область",
+                districtLabel: "Район",
+                npkTotalLabel: "NPK всего",
+                predictButton: "Сделать прогноз",
+                farmerHint: "Введите данные и нажмите “Сделать прогноз”. В результате появятся прогнозная урожайность, общий объём продукции и сравнение с районной нормой.",
+                predictedYieldLabel: "Прогнозная урожайность",
+                totalYieldLabel: "Общий урожай",
+                levelLabel: "Оценка",
+                comparisonTitle: "Сравнение с районной нормой",
+                yourForecastLabel: "Ваш прогноз:",
+                districtAverageLabel: "Среднее по району:",
+                differenceLabel: "Разница:",
+                aiAnalysisTitle: "AI агроанализ",
+                riskLevelLabel: "Уровень риска",
+                temperatureLabel: "Температура",
+                precipLabel: "Осадки",
+                previousYieldLabel: "Урожай прошлого года",
+                yearlyChangeLabel: "Годовое изменение",
+                forecast: "Ваш прогноз",
+                average: "Среднее района",
+                tonUnit: " т",
+                kgHaUnit: " кг/га",
+                aboveRecommendation: "Рекомендация: прогноз выше среднего значения района. Агроклиматическая ситуация выглядит благоприятной, но важно контролировать баланс влаги и удобрений.",
+                belowRecommendation: "Рекомендация: прогноз ниже среднего значения района. Рекомендуется дополнительно проверить риск засухи, NDVI и уровень удобрений.",
+                normalRecommendation: "Рекомендация: прогноз близок к среднему значению района. Урожайность стабильная, но климатические риски нужно контролировать."
+            },
+            en: {
+                farmerTitle1: "Personal yield forecast",
+                farmerTitle2: "for farmers",
+                farmerDesc: "Enter the district, year, sown area and fertilizer amount. The system calculates yield, total production and comparison with the district average.",
+                yearLabel: "Year",
+                areaLabel: "Sown area, ha",
+                regionLabel: "Region",
+                districtLabel: "District",
+                npkTotalLabel: "Total NPK",
+                predictButton: "Make forecast",
+                farmerHint: "Enter the data and click “Make forecast”. The result will show predicted yield, total production and comparison with the district average.",
+                predictedYieldLabel: "Predicted yield",
+                totalYieldLabel: "Total production",
+                levelLabel: "Assessment",
+                comparisonTitle: "Comparison with district average",
+                yourForecastLabel: "Your forecast:",
+                districtAverageLabel: "District average:",
+                differenceLabel: "Difference:",
+                aiAnalysisTitle: "AI agro analysis",
+                riskLevelLabel: "Risk level",
+                temperatureLabel: "Temperature",
+                precipLabel: "Precipitation",
+                previousYieldLabel: "Previous year yield",
+                yearlyChangeLabel: "Yearly change",
+                forecast: "Your forecast",
+                average: "District average",
+                tonUnit: " t",
+                kgHaUnit: " kg/ha",
+                aboveRecommendation: "Recommendation: the forecast is above the district average. The agroclimatic situation looks favorable, but moisture and fertilizer balance should still be monitored.",
+                belowRecommendation: "Recommendation: the forecast is below the district average. It is recommended to check drought risk, NDVI and fertilizer conditions.",
+                normalRecommendation: "Recommendation: the forecast is close to the district average. Yield is stable, but climate risks should be monitored."
+            }
+        };
+
+        function getCurrentLang() {
+            return localStorage.getItem("language") || localStorage.getItem("lang") || "kk";
+        }
+
+        function ft(key) {
+            const lang = getCurrentLang();
+            return farmerTranslations[lang]?.[key] || farmerTranslations.kk[key] || key;
+        }
+
+        function applyFarmerTranslations() {
+            const lang = getCurrentLang();
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (farmerTranslations[lang] && farmerTranslations[lang][key]) {
+                    el.innerHTML = farmerTranslations[lang][key];
+                }
+            });
+        }
+
+        async function loadDistricts() {
+            const lang = getCurrentLang();
+
+            const response = await fetch(`/api/yield-map/?year=2026&lang=${lang}`);
+            yieldData = await response.json();
+
+            const regionSelect = document.getElementById("region");
+            const districtSelect = document.getElementById("district");
+
+            const regionsMap = new Map();
+
+            yieldData.forEach(x => {
+                if (!regionsMap.has(x.region)) {
+                    regionsMap.set(x.region, x.region_display || x.region);
+                }
+            });
+
+            const regions = [...regionsMap.entries()].sort((a, b) => a[1].localeCompare(b[1]));
+
+            regionSelect.innerHTML = regions
+                .map(([value, label]) => `<option value="${value}">${label}</option>`)
+                .join("");
+
+            function updateDistricts() {
+                const region = regionSelect.value;
+                const districtsMap = new Map();
+
+                yieldData
+                    .filter(x => x.region === region)
+                    .forEach(x => {
+                        if (!districtsMap.has(x.district)) {
+                            districtsMap.set(x.district, x.district_display || x.district);
+                        }
+                    });
+
+                const districts = [...districtsMap.entries()].sort((a, b) => a[1].localeCompare(b[1]));
+
+                districtSelect.innerHTML = districts
+                    .map(([value, label]) => `<option value="${value}">${label}</option>`)
+                    .join("");
+            }
+
+            regionSelect.onchange = updateDistricts;
+            updateDistricts();
+        }
+
+        function updateNPK() {
+            const n = Number(document.getElementById("nitrogen").value || 0);
+            const p = Number(document.getElementById("phosphorus").value || 0);
+            const k = Number(document.getElementById("potassium").value || 0);
+
+            document.getElementById("npk_total").value = n + p + k;
+        }
+
+        function selectedDistrictDisplay() {
+            const districtSelect = document.getElementById("district");
+            return districtSelect.options[districtSelect.selectedIndex]?.text || districtSelect.value;
+        }
+
+        function makeDiffText(value) {
+            if (value === null || value === undefined || Number.isNaN(Number(value))) {
+                return "-";
+            }
+
+            const num = Number(value);
+            return num > 0 ? `+${num.toFixed(2)}%` : `${num.toFixed(2)}%`;
+        }
+
+        function makeRecommendation(diffPercent) {
+            if (diffPercent === null || diffPercent === undefined || Number.isNaN(Number(diffPercent))) {
+                return ft("normalRecommendation");
+            }
+
+            const diff = Number(diffPercent);
+
+            if (diff > 10) return ft("aboveRecommendation");
+            if (diff < -10) return ft("belowRecommendation");
+
+            return ft("normalRecommendation");
+        }
+
+        function drawComparisonChart(data) {
+            const ctx = document.getElementById("farmerCompareChart");
+
+            if (farmerCompareChart) {
+                farmerCompareChart.destroy();
+            }
+
+            farmerCompareChart = new Chart(ctx, {
+                type: "bar",
+                data: {
+                    labels: [ft("forecast"), ft("average")],
+                    datasets: [{
+                        label: "ц/га",
+                        data: [
+                            Number(data.predicted_yield || 0),
+                            Number(data.district_average || 0)
+                        ],
+                        borderRadius: 12
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        }
+
+        function withUnit(value, unit) {
+            if (value === null || value === undefined || Number.isNaN(Number(value))) {
+                return "-";
+            }
+            return value + unit;
+        }
+
+        async function runPrediction() {
+            updateNPK();
+
+            const lang = getCurrentLang();
+
+            const year = document.getElementById("year").value;
+            const region = document.getElementById("region").value;
+            const district = document.getElementById("district").value;
+            const area = document.getElementById("area_ha").value;
+            const nitrogen = document.getElementById("nitrogen").value;
+            const phosphorus = document.getElementById("phosphorus").value;
+            const potassium = document.getElementById("potassium").value;
+
+            const url =
+                `/api/farmer-predict/?year=${year}` +
+                `&region=${encodeURIComponent(region)}` +
+                `&district=${encodeURIComponent(district)}` +
+                `&area_ha=${area}` +
+                `&nitrogen=${nitrogen}` +
+                `&phosphorus=${phosphorus}` +
+                `&potassium=${potassium}` +
+                `&lang=${lang}`;
+
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+
+            document.getElementById("empty-result").style.display = "none";
+            document.getElementById("result").style.display = "block";
+
+            document.getElementById("predicted_yield").innerText = data.predicted_yield;
+            document.getElementById("total_tons").innerText = data.total_tons + ft("tonUnit");
+            document.getElementById("level").innerText = data.level;
+            document.getElementById("npk").innerText = data.npk_total + ft("kgHaUnit");
+            document.getElementById("selected_area").innerText =
+                data.district_display || selectedDistrictDisplay();
+
+            document.getElementById("forecast-compare").innerText =
+                data.predicted_yield + " ц/га";
+
+            document.getElementById("district-average").innerText =
+                withUnit(data.district_average, " ц/га");
+
+            document.getElementById("difference-percent").innerText =
+                makeDiffText(data.difference_percent);
+
+            document.getElementById("comparison-text").innerText =
+                data.comparison_text || "-";
+
+            document.getElementById("recommendation-text").innerText =
+                makeRecommendation(data.difference_percent);
+
+            document.getElementById("risk-level").innerText =
+                data.risk_level || "-";
+
+            document.getElementById("risk-level").style.color =
+                data.risk_color || "#1f2933";
+
+            document.getElementById("spi-value").innerText =
+                data.spi_value ?? "-";
+
+            document.getElementById("ndvi-value").innerText =
+                data.ndvi_value ?? "-";
+
+            document.getElementById("temp-value").innerText =
+                withUnit(data.temp_value, " °C");
+
+            document.getElementById("precip-value").innerText =
+                withUnit(data.precip_value, " мм");
+
+            document.getElementById("previous-yield").innerText =
+                withUnit(data.previous_yield, " ц/га");
+
+            document.getElementById("yearly-change").innerText =
+                makeDiffText(data.yearly_change);
+
+            document.getElementById("ai-analysis").innerText =
+                data.ai_analysis || "-";
+
+            drawComparisonChart(data);
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const select = document.getElementById("language-select");
+            const savedLang = getCurrentLang();
+
+            select.value = savedLang;
+
+            applyFarmerTranslations();
+            loadDistricts();
+            updateNPK();
+
+            select.addEventListener("change", function () {
+                localStorage.setItem("language", this.value);
+                localStorage.setItem("lang", this.value);
+
+                applyFarmerTranslations();
+                loadDistricts();
+
+                document.getElementById("empty-result").style.display = "block";
+                document.getElementById("result").style.display = "none";
+            });
+
+            ["nitrogen", "phosphorus", "potassium"].forEach(id => {
+                document.getElementById(id).addEventListener("input", updateNPK);
+            });
+        });
+    </script>
+
+    <script src="/static/main/js/translate.js"></script>
+
+</body>
+
+</html>

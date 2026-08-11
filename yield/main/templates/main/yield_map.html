@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Өнімділік болжамы — AgroClimate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: #f4f7ef;
+            color: #1f2933;
+            overflow: hidden;
+        }
+
+        header {
+            height: 72px;
+            background: linear-gradient(90deg, #ffffff, #edf6e4);
+            border-bottom: 1px solid #d9e6c8;
+            box-shadow: 0 4px 18px rgba(31, 41, 51, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 1000;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: #2f6f2d;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1f2933;
+            font-weight: 700;
+            padding: 10px 14px;
+            border-radius: 12px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #e4efd8;
+            color: #2f6f2d;
+        }
+
+        .top-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .main {
+            display: flex;
+            height: calc(100vh - 72px);
+        }
+
+        #map {
+            flex: 1;
+            min-width: 0;
+            background: #e8f0df;
+        }
+
+        .panel {
+            width: 430px;
+            background: #ffffff;
+            border-left: 1px solid #d9e6c8;
+            box-shadow: -8px 0 24px rgba(31, 41, 51, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-top {
+            padding: 18px;
+            border-bottom: 1px solid #d9e6c8;
+            background: linear-gradient(135deg, #ffffff, #f0f7e9);
+        }
+
+        .label {
+            font-size: 11px;
+            color: #4f8f3a;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .year-select,
+        .forecast-select,
+        .lang-select {
+            height: 42px;
+            border: 1px solid #d9e6c8;
+            background: #fff;
+            border-radius: 12px;
+            padding: 0 12px;
+            font-size: 14px;
+            font-weight: 700;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .year-select {
+            width: 100%;
+            height: 54px;
+            border-radius: 14px;
+            font-size: 15px;
+        }
+
+        .panel-header {
+            padding: 18px;
+            border-bottom: 1px solid #d9e6c8;
+        }
+
+        .district-name {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .region-name {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        .panel-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px;
+        }
+
+        .empty {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            color: #6b7280;
+            line-height: 1.7;
+            padding: 30px;
+        }
+
+        .empty-icon {
+            font-size: 54px;
+            margin-bottom: 18px;
+        }
+
+        .yield-card {
+            background: linear-gradient(135deg, #fff8dd, #edf7e7);
+            border: 1px solid #ead58a;
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 10px 24px rgba(242, 183, 5, 0.16);
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .yield-card::after {
+            content: "🌾";
+            position: absolute;
+            right: 18px;
+            top: 16px;
+            font-size: 42px;
+            opacity: 0.18;
+        }
+
+        .yield-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: #6b7280;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .yield-value {
+            font-size: 46px;
+            font-weight: 800;
+            color: #2f6f2d;
+            line-height: 1;
+        }
+
+        .yield-unit {
+            font-size: 16px;
+            color: #6b7280;
+            font-weight: 700;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .info-item {
+            background: #ffffff;
+            border: 1px solid #d9e6c8;
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 6px 16px rgba(31, 41, 51, 0.05);
+        }
+
+        .info-label {
+            font-size: 10px;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            font-weight: 800;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: 800;
+            color: #1f2933;
+        }
+
+        .positive {
+            color: #2e7d32;
+        }
+
+        .negative {
+            color: #d9534f;
+        }
+
+        .note-box {
+            background: #f7fbf2;
+            border: 1px solid #d9e6c8;
+            border-radius: 16px;
+            padding: 14px;
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .factor-card {
+            background: #ffffff;
+            border: 1px solid #d9e6c8;
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 6px 16px rgba(31, 41, 51, 0.05);
+            margin-bottom: 16px;
+        }
+
+        .factor-title {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #2f6f2d;
+        }
+
+        .factor-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #edf0e8;
+            font-size: 13px;
+        }
+
+        .factor-row:last-child {
+            border-bottom: none;
+        }
+
+        .factor-row span {
+            color: #6b7280;
+        }
+
+        .factor-row b {
+            color: #1f2933;
+            text-align: right;
+        }
+
+        .importance-bar {
+            height: 8px;
+            background: #edf0e8;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .importance-fill {
+            height: 100%;
+            background: #4f8f3a;
+            border-radius: 999px;
+        }
+
+        .legend {
+            position: absolute;
+            left: 18px;
+            bottom: 18px;
+            background: white;
+            border: 1px solid #d9e6c8;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 8px 24px rgba(31, 41, 51, 0.12);
+            z-index: 500;
+            font-size: 12px;
+        }
+
+        .legend-title {
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0;
+            color: #6b7280;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        html {
+            font-size: 18px;
+        }
+
+        body {
+            zoom: 1.15;
+        }
+
+        /* NAVBAR */
+        nav a {
+            font-size: 17px !important;
+            padding: 14px 18px !important;
+        }
+
+        /* ЛОГО */
+        .logo {
+            font-size: 34px !important;
+        }
+
+        .subtitle {
+            font-size: 18px !important;
+        }
+
+        /* ГЛАВНЫЙ TITLE */
+        .hero-title,
+        h1 {
+            font-size: 64px !important;
+            line-height: 1.15 !important;
+        }
+
+        /* ОПИСАНИЕ */
+        .hero-description,
+        p {
+            font-size: 20px !important;
+            line-height: 1.8 !important;
+        }
+
+        /* BUTTON */
+        button,
+        .btn,
+        .hero-buttons a {
+            font-size: 18px !important;
+            padding: 16px 28px !important;
+            border-radius: 16px !important;
+        }
+
+        /* CARDS */
+        .card,
+        .feature-card,
+        .metric-card {
+            padding: 28px !important;
+            border-radius: 24px !important;
+        }
+
+        /* CARD TITLE */
+        .card h3,
+        .feature-card h3 {
+            font-size: 28px !important;
+        }
+
+        /* CARD TEXT */
+        .card p,
+        .feature-card p {
+            font-size: 18px !important;
+        }
+
+        /* METRICS */
+        .metric-value {
+            font-size: 48px !important;
+        }
+
+        .metric-label {
+            font-size: 16px !important;
+        }
+
+        /* SELECT */
+        select {
+            font-size: 18px !important;
+            height: 52px !important;
+            padding: 0 18px !important;
+        }
+
+        /* SECTION TITLE */
+        .section-title,
+        h2 {
+            font-size: 46px !important;
+        }
+
+        /* STEP CARDS */
+        .step-card {
+            padding: 24px !important;
+        }
+
+        .step-card h4 {
+            font-size: 24px !important;
+        }
+
+        .step-card p {
+            font-size: 17px !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <div class="logo" data-i18n="yieldTitle">🌾 Өнім болжамы</div>
+            <div class="subtitle">Аудан және облыс бойынша бидай өнімін алдын ала бағалау</div>
+        </div>
+
+        <nav>
+            <a href="/" data-i18n="home">Басты бет</a>
+            <a href="/climate/" data-i18n="climate">Құрғақшылық картасы</a>
+            <a href="/yield-map/" class="active" data-i18n="yield">Өнім болжамы</a>
+            <a href="/farmer/" data-i18n="farmer">Фермер есебі</a>
+            <a href="/analytics/" data-i18n="analytics">Графиктер</a>
+        </nav>
+
+        <div class="top-controls">
+            <select id="forecastLevel" class="forecast-select" onchange="loadForecast()">
+                <option value="district">Аудан бойынша</option>
+                <option value="region">Облыс бойынша</option>
+            </select>
+
+            <select id="language-select" class="lang-select">
+                <option value="kk">Қазақша</option>
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="main">
+        <div id="map"></div>
+
+        <div class="panel">
+            <div class="panel-top">
+                <div class="label">Жыл таңдау</div>
+                <select id="year-select" class="year-select"></select>
+            </div>
+
+            <div class="panel-header">
+                <div class="label" id="selected-label">Таңдалған аудан</div>
+                <div class="district-name" id="district-name">Ауданды таңдаңыз</div>
+                <div class="region-name" id="region-name">Картадағы нүктені басыңыз</div>
+            </div>
+
+            <div class="panel-body" id="panel-body"></div>
+        </div>
+    </div>
+
+    <div class="legend">
+        <div class="legend-title">Өнім деңгейі</div>
+        <div class="legend-item"><span class="dot" style="background:#2e7d32"></span> 20+ ц/га</div>
+        <div class="legend-item"><span class="dot" style="background:#66bb6a"></span> 15–20 ц/га</div>
+        <div class="legend-item"><span class="dot" style="background:#f2b705"></span> 10–15 ц/га</div>
+        <div class="legend-item"><span class="dot" style="background:#e58b32"></span> 5–10 ц/га</div>
+        <div class="legend-item"><span class="dot" style="background:#d9534f"></span> 0–5 ц/га</div>
+    </div>
+
+    <script>
+        let map;
+        let markersLayer;
+        let selectedYear = 2025;
+        let currentData = [];
+
+        function getLang() {
+            return localStorage.getItem("language") || localStorage.getItem("lang") || "kk";
+        }
+
+        function getForecastLevel() {
+            return document.getElementById("forecastLevel").value || "district";
+        }
+
+        function loadForecast() {
+            const year = document.getElementById("year-select").value || "2025";
+            loadYieldData(year);
+        }
+
+        function initMap() {
+            map = L.map("map").setView([48.2, 67.3], 5);
+
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                maxZoom: 18,
+                attribution: "© OpenStreetMap"
+            }).addTo(map);
+
+            markersLayer = L.layerGroup().addTo(map);
+
+            map.on("zoomend", function () {
+                drawMarkers(currentData);
+            });
+        }
+
+        function getYieldColor(value) {
+            value = Number(value);
+
+            if (isNaN(value)) return "#6b7280";
+            if (value >= 20) return "#2e7d32";
+            if (value >= 15) return "#66bb6a";
+            if (value >= 10) return "#f2b705";
+            if (value >= 5) return "#e58b32";
+            return "#d9534f";
+        }
+
+        function setEmptyPanel() {
+            const level = getForecastLevel();
+
+            document.getElementById("selected-label").innerText =
+                level === "district" ? "Таңдалған аудан" : "Таңдалған облыс";
+
+            document.getElementById("district-name").innerText =
+                level === "district" ? "Ауданды таңдаңыз" : "Облысты таңдаңыз";
+
+            document.getElementById("region-name").innerText =
+                "Картадағы нүктені басыңыз";
+
+            document.getElementById("panel-body").innerHTML = `
+            <div class="empty">
+                <div class="empty-icon">🗺️</div>
+                <div>
+                    Таңдалған жыл: <b>${selectedYear}</b><br><br>
+                    ${level === "district"
+                    ? "Картадан аудан нүктесін таңдаңыз."
+                    : "Картадан облыс нүктесін таңдаңыз."}
+                </div>
+            </div>
+        `;
+        }
+
+        async function loadYieldData(year) {
+            selectedYear = Number(year || 2025);
+
+            const currentLang = getLang();
+            const level = getForecastLevel();
+
+            let apiUrl = "";
+
+            if (level === "district") {
+                apiUrl = `/api/yield-map/?year=${selectedYear}&lang=${currentLang}`;
+            } else {
+                apiUrl = `/api/yield-region/?year=${selectedYear}&lang=${currentLang}`;
+            }
+
+            const response = await fetch(apiUrl);
+            currentData = await response.json();
+
+            drawMarkers(currentData);
+            setEmptyPanel();
+        }
+
+        function drawMarkers(data) {
+            markersLayer.clearLayers();
+
+            const level = getForecastLevel();
+
+            data.forEach(item => {
+                const lat = Number(item.lat);
+                const lon = Number(item.lon);
+                const predicted = Number(item.predicted);
+
+                if (isNaN(lat) || isNaN(lon) || isNaN(predicted)) return;
+
+                const marker = L.circleMarker([lat, lon], {
+                    radius: level === "region" ? 14 : (map.getZoom() >= 7 ? 12 : 8),
+                    color: "#1f2933",
+                    weight: 2,
+                    fillColor: getYieldColor(predicted),
+                    fillOpacity: 0.85,
+                    riseOnHover: true
+                });
+
+                marker.on("click", () => showPanel(item));
+
+                const name =
+                    item.district_display ||
+                    item.region_display ||
+                    item.district ||
+                    item.region;
+
+                marker.bindTooltip(
+                    `
+                <div style="font-weight:700;">${name}</div>
+                <div>Болжам: ${predicted.toFixed(2)} ц/га</div>
+                `,
+                    {
+                        direction: "top",
+                        opacity: 0.96
+                    }
+                );
+
+                marker.addTo(markersLayer);
+            });
+        }
+
+        function makeDifferenceText(predicted, actual) {
+            const diff = Number(predicted) - Number(actual);
+
+            if (isNaN(diff)) {
+                return {
+                    text: "Есептелмеді",
+                    cls: ""
+                };
+            }
+
+            if (diff > 0) {
+                return {
+                    text: `+${diff.toFixed(2)} ц/га артық болжанды`,
+                    cls: "positive"
+                };
+            }
+
+            if (diff < 0) {
+                return {
+                    text: `${diff.toFixed(2)} ц/га төмен болжанды`,
+                    cls: "negative"
+                };
+            }
+
+            return {
+                text: "Нақты мәнмен бірдей",
+                cls: ""
+            };
+        }
+
+        function influenceHtml(factors) {
+            if (!factors || factors.length === 0) {
+                return `
+                <div class="factor-card">
+                    <div class="factor-title">Өнімге әсер еткен негізгі факторлар</div>
+                    <div class="note-box">
+                        Бұл жыл бойынша факторлар туралы дерек табылмады.
+                    </div>
+                </div>
+            `;
+            }
+
+            return `
+            <div class="factor-card">
+                <div class="factor-title">Өнімге әсер еткен негізгі факторлар</div>
+
+                ${factors.map(f => `
+                    <div style="margin-bottom: 10px;">
+                        <div class="factor-row">
+                            <span>${f.name}</span>
+                            <b>${f.value}%</b>
+                        </div>
+
+                        <div class="importance-bar">
+                            <div class="importance-fill" style="width:${Math.min(Number(f.value) * 4, 100)}%;"></div>
+                        </div>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+        }
+
+        function showPanel(item) {
+            const level = getForecastLevel();
+
+            const name =
+                item.district_display ||
+                item.region_display ||
+                item.district ||
+                item.region;
+
+            const regionName = item.region_display || item.region || "";
+            const districtName = item.district_display || item.district || "";
+            const predicted = Number(item.predicted).toFixed(2);
+
+            document.getElementById("district-name").innerText = name;
+
+            if (level === "district") {
+                document.getElementById("region-name").innerText = regionName;
+            } else {
+                document.getElementById("region-name").innerText =
+                    "Облыс бойынша орташа өнімділік болжамы";
+            }
+
+            if (level === "region") {
+                const actual = item.actual;
+                const difference = item.difference;
+
+                let actualText = actual === null || actual === undefined
+                    ? "Жоқ"
+                    : `${Number(actual).toFixed(2)} ц/га`;
+
+                let diffText = difference === null || difference === undefined
+                    ? "Есептелмеді"
+                    : `${Number(difference).toFixed(2)} ц/га`;
+
+                document.getElementById("panel-body").innerHTML = `
+        <div class="yield-card">
+            <div class="yield-label">${item.year} жылға облыстық болжам</div>
+            <span class="yield-value">${predicted}</span>
+            <span class="yield-unit">ц/га</span>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Нақты өнім</div>
+                <div class="info-value">${actualText}</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Болжам</div>
+                <div class="info-value">${predicted} ц/га</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Айырмашылық</div>
+                <div class="info-value">${diffText}</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Жыл</div>
+                <div class="info-value">${item.year}</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Деңгей</div>
+                <div class="info-value">Облыс</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Облыс</div>
+                <div class="info-value">${regionName}</div>
+            </div>
+        </div>
+
+        <div class="note-box">
+            Облыстық нақты мән және болжам облыс деңгейіндегі орташа өнімділік ретінде көрсетілді.
+        </div>
+    `;
+                return;
+            }
+
+            const actual = item.actual;
+            const diffInfo = makeDifferenceText(predicted, actual);
+
+            let html = "";
+
+            if (selectedYear === 2026 || actual === null || actual === undefined) {
+                html = `
+                <div class="yield-card">
+                    <div class="yield-label">${item.year} жылға болжамды өнім</div>
+                    <span class="yield-value">${predicted}</span>
+                    <span class="yield-unit">ц/га</span>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Жыл</div>
+                        <div class="info-value">${item.year}</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Нақты өнім</div>
+                        <div class="info-value">Жоқ</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Облыс</div>
+                        <div class="info-value">${regionName}</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Аудан</div>
+                        <div class="info-value">${districtName}</div>
+                    </div>
+                </div>
+
+                <div class="note-box">
+                    ${item.year} жыл үшін нақты өнім дерегі жоқ. Сондықтан жүйе тек модельдік болжамды көрсетеді.
+                </div>
+            `;
+            } else {
+                html = `
+                <div class="yield-card">
+                    <div class="yield-label">${item.year} жылға болжамды өнім</div>
+                    <span class="yield-value">${predicted}</span>
+                    <span class="yield-unit">ц/га</span>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Нақты өнім</div>
+                        <div class="info-value">${Number(actual).toFixed(2)} ц/га</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Болжам</div>
+                        <div class="info-value">${predicted} ц/га</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Айырмашылық</div>
+                        <div class="info-value ${diffInfo.cls}">${diffInfo.text}</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Жыл</div>
+                        <div class="info-value">${item.year}</div>
+                    </div>
+                </div>
+
+                <div class="note-box">
+                    Айырмашылық нақты өнім мен модель болжаған өнім арасындағы ауытқуды көрсетеді.
+                </div>
+            `;
+            }
+
+            html += `
+            <div class="factor-card">
+                <div class="factor-title">Аудан бойынша негізгі көрсеткіштер</div>
+
+                <div class="factor-row">
+                    <span>Маусым айындағы температура</span>
+                    <b>${item.temp_jun ?? "-"} °C</b>
+                </div>
+
+                <div class="factor-row">
+                    <span>Маусым айындағы жауын-шашын</span>
+                    <b>${item.precip_jun ?? "-"} мм</b>
+                </div>
+
+                <div class="factor-row">
+                    <span>NDVI</span>
+                    <b>${item.ndvi_season ?? "-"}</b>
+                </div>
+
+                <div class="factor-row">
+                    <span>SPI</span>
+                    <b>${item.spi_season ?? "-"}</b>
+                </div>
+            </div>
+
+            ${influenceHtml(item.factors)}
+        `;
+
+            document.getElementById("panel-body").innerHTML = html;
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            initMap();
+
+            const yearSelect = document.getElementById("year-select");
+            yearSelect.innerHTML = "";
+
+            for (let y = 2000; y <= 2026; y++) {
+                const option = document.createElement("option");
+                option.value = String(y);
+                option.textContent = String(y);
+
+                if (y === 2025) {
+                    option.selected = true;
+                }
+
+                yearSelect.appendChild(option);
+            }
+
+            yearSelect.value = "2025";
+
+            yearSelect.addEventListener("change", function () {
+                loadYieldData(this.value || "2025");
+            });
+
+            const langSelect = document.getElementById("language-select");
+            langSelect.value = getLang();
+
+            langSelect.addEventListener("change", function () {
+                localStorage.setItem("language", this.value);
+                localStorage.setItem("lang", this.value);
+                loadYieldData(yearSelect.value || "2025");
+            });
+
+            loadYieldData("2025");
+        });
+    </script>
+
+    <script src="/static/main/js/translate.js"></script>
+
+</body>
+
+</html>

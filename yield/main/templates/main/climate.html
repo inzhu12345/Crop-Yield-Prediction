@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Құрғақшылық картасы — AgroClimate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: #f4f7ef;
+            color: #1f2933;
+            overflow: hidden;
+        }
+
+        header {
+            height: 72px;
+            background: linear-gradient(90deg, #ffffff, #edf6e4);
+            border-bottom: 1px solid #d9e6c8;
+            box-shadow: 0 4px 18px rgba(31, 41, 51, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: #2f6f2d;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1f2933;
+            font-weight: 700;
+            padding: 10px 14px;
+            border-radius: 12px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #e4efd8;
+            color: #2f6f2d;
+        }
+
+        .main {
+            display: flex;
+            height: calc(100vh - 72px);
+        }
+
+        #map {
+            flex: 1;
+            min-width: 0;
+            background: #e8f0df;
+        }
+
+        .panel {
+            width: 440px;
+            background: white;
+            border-left: 1px solid #d9e6c8;
+            box-shadow: -8px 0 24px rgba(31, 41, 51, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-top {
+            padding: 18px;
+            border-bottom: 1px solid #d9e6c8;
+            background: linear-gradient(135deg, #ffffff, #f0f7e9);
+            position: relative;
+            z-index: 20;
+        }
+
+        .label {
+            font-size: 11px;
+            color: #4f8f3a;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .year-select {
+            width: 100%;
+            height: 54px;
+            border: 1px solid #d9e6c8;
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 0 14px;
+            font-size: 15px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .panel-header {
+            padding: 18px;
+            border-bottom: 1px solid #d9e6c8;
+        }
+
+        .district-name {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .region-name {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        .panel-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px;
+        }
+
+        .empty {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            color: #6b7280;
+            line-height: 1.7;
+        }
+
+        .intro-card,
+        .formula-card,
+        .month-explain-card,
+        .climate-card,
+        .spi-history-card,
+        .spi-classification {
+            background: #ffffff;
+            border: 1px solid #d9e6c8;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 16px rgba(31, 41, 51, 0.05);
+        }
+
+        .intro-card {
+            background: linear-gradient(135deg, #ffffff, #f0f7e9);
+        }
+
+        .intro-title,
+        .formula-title,
+        .month-explain-title,
+        .spi-history-title,
+        .spi-classification-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #2f6f2d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .intro-card p,
+        .formula-card p,
+        .month-explain-card p {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .formula-box {
+            background: #f7fbf2;
+            border: 1px solid #d9e6c8;
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: #1f2933;
+            margin: 12px 0;
+        }
+
+        .formula-note {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .big-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .big-metric {
+            background: white;
+            border: 1px solid #d9e6c8;
+            border-radius: 18px;
+            padding: 16px;
+        }
+
+        .metric-label {
+            font-size: 10px;
+            color: #6b7280;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 30px;
+            font-weight: 800;
+            color: #2f6f2d;
+        }
+
+        .metric-unit {
+            font-size: 13px;
+            color: #6b7280;
+            font-weight: 700;
+        }
+
+        .month-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .month-card {
+            border: 1px solid #d9e6c8;
+            border-radius: 16px;
+            background: white;
+            padding: 14px;
+        }
+
+        .month-name {
+            font-size: 13px;
+            font-weight: 800;
+            color: #1f2933;
+            margin-bottom: 8px;
+        }
+
+        .month-desc {
+            font-size: 11px;
+            color: #6b7280;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .month-line {
+            display: flex;
+            justify-content: space-between;
+            color: #6b7280;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        .month-line b {
+            color: #1f2933;
+        }
+
+        .legend {
+            position: absolute;
+            left: 18px;
+            bottom: 18px;
+            background: white;
+            border: 1px solid #d9e6c8;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 8px 24px rgba(31, 41, 51, 0.12);
+            z-index: 500;
+            font-size: 12px;
+        }
+
+        .legend-title {
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0;
+            color: #6b7280;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .spi-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            height: 120px;
+            border-bottom: 1px solid #d9e6c8;
+            padding: 8px 4px 20px 4px;
+        }
+
+        .spi-bar-wrap {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            position: relative;
+        }
+
+        .spi-bar {
+            width: 100%;
+            min-height: 4px;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .spi-year {
+            font-size: 8px;
+            color: #6b7280;
+            transform: rotate(-45deg);
+            position: absolute;
+            bottom: -18px;
+        }
+
+        .spi-class-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            padding: 7px 0;
+            color: #6b7280;
+            border-bottom: 1px solid #e6eddc;
+        }
+
+        .spi-class-row:last-child {
+            border-bottom: none;
+        }
+
+        .spi-class-row b {
+            color: #1f2933;
+            text-align: right;
+        }
+
+        .info-tip {
+            background: #fff8dd;
+            border: 1px solid #ead58a;
+            color: #6b5a1f;
+            border-radius: 16px;
+            padding: 14px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .lang-select {
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid #d9e6c8;
+            padding: 0 12px;
+            font-weight: 700;
+            background: white;
+            cursor: pointer;
+        }
+
+        html {
+            font-size: 18px;
+        }
+
+        body {
+            zoom: 1.15;
+        }
+
+        /* NAVBAR */
+        nav a {
+            font-size: 17px !important;
+            padding: 14px 18px !important;
+        }
+
+        /* ЛОГО */
+        .logo {
+            font-size: 34px !important;
+        }
+
+        .subtitle {
+            font-size: 18px !important;
+        }
+
+        /* ГЛАВНЫЙ TITLE */
+        .hero-title,
+        h1 {
+            font-size: 64px !important;
+            line-height: 1.15 !important;
+        }
+
+        /* ОПИСАНИЕ */
+        .hero-description,
+        p {
+            font-size: 20px !important;
+            line-height: 1.8 !important;
+        }
+
+        /* BUTTON */
+        button,
+        .btn,
+        .hero-buttons a {
+            font-size: 18px !important;
+            padding: 16px 28px !important;
+            border-radius: 16px !important;
+        }
+
+        /* CARDS */
+        .card,
+        .feature-card,
+        .metric-card {
+            padding: 28px !important;
+            border-radius: 24px !important;
+        }
+
+        /* CARD TITLE */
+        .card h3,
+        .feature-card h3 {
+            font-size: 28px !important;
+        }
+
+        /* CARD TEXT */
+        .card p,
+        .feature-card p {
+            font-size: 18px !important;
+        }
+
+        /* METRICS */
+        .metric-value {
+            font-size: 48px !important;
+        }
+
+        .metric-label {
+            font-size: 16px !important;
+        }
+
+        /* SELECT */
+        select {
+            font-size: 18px !important;
+            height: 52px !important;
+            padding: 0 18px !important;
+        }
+
+        /* SECTION TITLE */
+        .section-title,
+        h2 {
+            font-size: 46px !important;
+        }
+
+        /* STEP CARDS */
+        .step-card {
+            padding: 24px !important;
+        }
+
+        .step-card h4 {
+            font-size: 24px !important;
+        }
+
+        .step-card p {
+            font-size: 17px !important;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div>
+            <div class="logo" data-i18n="climatePageTitle">🌦️ Құрғақшылық картасы</div>
+            <div class="subtitle" data-i18n="climatePageSubtitle">
+                Сәуір–тамыз аралығындағы климат, SPI және NDVI көрсеткіштері
+            </div>
+        </div>
+
+        <nav>
+            <a href="/" data-i18n="home">Басты бет</a>
+            <a href="/climate/" class="active" data-i18n="climate">Құрғақшылық картасы</a>
+            <a href="/yield-map/" data-i18n="yield">Өнім болжамы</a>
+            <a href="/farmer/" data-i18n="farmer">Фермер есебі</a>
+            <a href="/analytics/" data-i18n="analytics">Графиктер</a>
+        </nav>
+
+        <select id="language-select" class="lang-select">
+            <option value="kk">Қазақша</option>
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+        </select>
+    </header>
+
+    <div class="main">
+        <div id="map"></div>
+
+        <div class="panel">
+            <div class="panel-top">
+                <div class="label" data-i18n="selectYear">Жыл таңдау</div>
+                <select id="year-select" class="year-select"></select>
+            </div>
+
+            <div class="panel-header">
+                <div class="label" data-i18n="selectedStation">Таңдалған метеонүкте</div>
+                <div class="district-name" id="district-name">Метеонүктені таңдаңыз</div>
+                <div class="region-name" id="region-name">Картадағы нүктені басыңыз</div>
+            </div>
+
+            <div class="panel-body" id="panel-body"></div>
+        </div>
+    </div>
+
+    <div class="legend">
+        <div class="legend-title" data-i18n="spiLevel">SPI деңгейі</div>
+        <div class="legend-item"><span class="dot" style="background:#1d4ed8"></span> <span data-i18n="veryWet">Өте
+                ылғалды</span></div>
+        <div class="legend-item"><span class="dot" style="background:#22c55e"></span> <span
+                data-i18n="wet">Ылғалды</span></div>
+        <div class="legend-item"><span class="dot" style="background:#facc15"></span> <span
+                data-i18n="normal">Қалыпты</span></div>
+        <div class="legend-item"><span class="dot" style="background:#ea580c"></span> <span
+                data-i18n="dry">Құрғақ</span></div>
+        <div class="legend-item"><span class="dot" style="background:#dc2626"></span> <span data-i18n="veryDry">Өте
+                құрғақ</span></div>
+    </div>
+
+    <script>
+        let map;
+        let markersLayer;
+        let selectedYear = 2025;
+        let currentData = [];
+
+        const climateTranslations = {
+            kk: {
+                climatePageTitle: "🌦️ Құрғақшылық картасы",
+                climatePageSubtitle: "Сәуір–тамыз аралығындағы климат, SPI және NDVI көрсеткіштері",
+                chooseStation: "Метеонүктені таңдаңыз",
+                clickPoint: "Картадағы нүктені басыңыз",
+                selectYear: "Жыл таңдау",
+                selectedStation: "Таңдалған метеонүкте",
+                spiLevel: "SPI деңгейі",
+                veryWet: "Өте ылғалды",
+                wet: "Ылғалды",
+                normal: "Қалыпты",
+                dry: "Құрғақ",
+                veryDry: "Өте құрғақ",
+                noData: "Дерек жоқ",
+                extremeWet: "Экстремалды ылғалды",
+                moderateWet: "Орташа ылғалды",
+                moderateDry: "Орташа құрғақ",
+                extremeDry: "Экстремалды құрғақ",
+                whatShows: "Бұл бет не көрсетеді?",
+                whatShowsText1: "Бұл бетте Қазақстан бойынша метеонүктелердің құрғақшылық жағдайы көрсетіледі. Әр нүктенің түсі SPI индексіне байланысты өзгереді.",
+                whatShowsText2: "Көк түс — ылғалды жағдай, сары түс — қалыпты, қызыл түс — құрғақшылық қаупі жоғары екенін білдіреді.",
+                spiFormula: "SPI қалай есептеледі?",
+                formulaNote: "Мұнда <b>P</b> — белгілі бір кезеңдегі жауын-шашын мөлшері, <b>μ</b> — көпжылдық орташа жауын-шашын, <b>σ</b> — жауын-шашынның стандарттық ауытқуы.",
+                whyMonths: "Неге сәуір–тамыз айлары алынды?",
+                aprText: "<b>Сәуір</b> — егіске дайындық және егу кезеңі.",
+                mayText: "<b>Мамыр</b> — өсімдіктің бастапқы өсуі.",
+                junText: "<b>Маусым</b> — бидайдың белсенді даму кезеңі.",
+                julText: "<b>Шілде</b> — өнім қалыптасатын маңызды кезең.",
+                augText: "<b>Тамыз</b> — пісу және жинауға жақындау кезеңі.",
+                tip: "Картадан кез келген метеонүктені басыңыз. Оң жақта температура, жауын-шашын, SPI, NDVI және соңғы жылдардағы құрғақшылық динамикасы көрсетіледі.",
+                selectedInfo: "Таңдалған метеонүкте бойынша қысқаша түсінік",
+                selectedInfoText: "Бұл жерде сәуір–тамыз аралығындағы негізгі климаттық көрсеткіштер көрсетілген. Осы айлар жаздық бидайдың өсуіне тікелей әсер етеді.",
+                mainIndicators: "жылғы негізгі көрсеткіштер",
+                avgTemp: "Орташа температура",
+                precipitation: "Жауын-шашын",
+                droughtIndex: "Құрғақшылық индексі",
+                ndvi: "Өсімдіктің жасылдық деңгейі",
+                spiFormulaTitle: "SPI формуласы",
+                spiFormulaNote: "Егер SPI теріс болса — жауын-шашын көпжылдық ортадан төмен. Егер SPI оң болса — ылғал мөлшері орташа деңгейден жоғары.",
+                monthsComment: "Айлар бойынша түсініктеме",
+                monthsCommentText: "<b>Сәуір–тамыз</b> кезеңі жаздық бидай үшін ең маңызды вегетациялық маусым болып саналады.",
+                april: "Сәуір",
+                may: "Мамыр",
+                june: "Маусым",
+                july: "Шілде",
+                august: "Тамыз",
+                temp: "Температура",
+                rain: "Жауын-шашын",
+                aprilDesc: "Егіске дайындық және егу кезеңі",
+                mayDesc: "Өсімдіктің бастапқы өсу кезеңі",
+                juneDesc: "Белсенді өсу және сабақтану кезеңі",
+                julyDesc: "Масақтану және өнім қалыптасу кезеңі",
+                augustDesc: "Пісу және жинауға дайындық кезеңі",
+                spiHistory: "SPI динамикасы соңғы 20 жыл",
+                loading: "Жүктелуде...",
+                historyNotFound: "SPI тарихы табылмады",
+                spiClassification: "SPI классификациясы"
+            },
+            ru: {
+                climatePageTitle: "🌦️ Карта засухи",
+                climatePageSubtitle: "Климат, SPI и NDVI за период апрель–август",
+                chooseStation: "Выберите метеостанцию",
+                clickPoint: "Нажмите на точку на карте",
+                selectYear: "Выбор года",
+                selectedStation: "Выбранная метеоточка",
+                spiLevel: "Уровень SPI",
+                veryWet: "Очень влажно",
+                wet: "Влажно",
+                normal: "Норма",
+                dry: "Сухо",
+                veryDry: "Очень сухо",
+                noData: "Нет данных",
+                extremeWet: "Экстремально влажно",
+                moderateWet: "Умеренно влажно",
+                moderateDry: "Умеренно сухо",
+                extremeDry: "Экстремально сухо",
+                whatShows: "Что показывает эта страница?",
+                whatShowsText1: "На этой странице отображается состояние засухи по метеоточкам Казахстана. Цвет каждой точки зависит от индекса SPI.",
+                whatShowsText2: "Синий цвет означает влажные условия, жёлтый — норму, красный — высокий риск засухи.",
+                spiFormula: "Как рассчитывается SPI?",
+                formulaNote: "Здесь <b>P</b> — количество осадков за определённый период, <b>μ</b> — многолетнее среднее значение осадков, <b>σ</b> — стандартное отклонение осадков.",
+                whyMonths: "Почему взяты месяцы апрель–август?",
+                aprText: "<b>Апрель</b> — подготовка к посеву и посевной период.",
+                mayText: "<b>Май</b> — начальный рост растений.",
+                junText: "<b>Июнь</b> — активное развитие пшеницы.",
+                julText: "<b>Июль</b> — важный период формирования урожая.",
+                augText: "<b>Август</b> — созревание и подготовка к уборке.",
+                tip: "Нажмите на любую метеоточку на карте. Справа будут показаны температура, осадки, SPI, NDVI и динамика засухи за последние годы.",
+                selectedInfo: "Краткая информация по выбранной метеоточке",
+                selectedInfoText: "Здесь показаны основные климатические показатели за апрель–август. Эти месяцы напрямую влияют на рост яровой пшеницы.",
+                mainIndicators: "основные показатели за год",
+                avgTemp: "Средняя температура",
+                precipitation: "Осадки",
+                droughtIndex: "Индекс засухи",
+                ndvi: "Индекс зелёности растений",
+                spiFormulaTitle: "Формула SPI",
+                spiFormulaNote: "Если SPI отрицательный — осадки ниже многолетней нормы. Если SPI положительный — количество влаги выше среднего уровня.",
+                monthsComment: "Пояснение по месяцам",
+                monthsCommentText: "Период <b>апрель–август</b> считается самым важным вегетационным сезоном для яровой пшеницы.",
+                april: "Апрель",
+                may: "Май",
+                june: "Июнь",
+                july: "Июль",
+                august: "Август",
+                temp: "Температура",
+                rain: "Осадки",
+                aprilDesc: "Подготовка к посеву и посевной период",
+                mayDesc: "Начальный рост растений",
+                juneDesc: "Активный рост и стеблевание",
+                julyDesc: "Колошение и формирование урожая",
+                augustDesc: "Созревание и подготовка к уборке",
+                spiHistory: "Динамика SPI за последние 20 лет",
+                loading: "Загрузка...",
+                historyNotFound: "История SPI не найдена",
+                spiClassification: "Классификация SPI"
+            },
+            en: {
+                climatePageTitle: "🌦️ Drought map",
+                climatePageSubtitle: "Climate, SPI and NDVI indicators for April–August",
+                chooseStation: "Select a weather station",
+                clickPoint: "Click a point on the map",
+                selectYear: "Select year",
+                selectedStation: "Selected weather point",
+                spiLevel: "SPI level",
+                veryWet: "Very wet",
+                wet: "Wet",
+                normal: "Normal",
+                dry: "Dry",
+                veryDry: "Very dry",
+                noData: "No data",
+                extremeWet: "Extremely wet",
+                moderateWet: "Moderately wet",
+                moderateDry: "Moderately dry",
+                extremeDry: "Extremely dry",
+                whatShows: "What does this page show?",
+                whatShowsText1: "This page shows drought conditions for weather points across Kazakhstan. The color of each point depends on the SPI index.",
+                whatShowsText2: "Blue indicates wet conditions, yellow indicates normal conditions, and red indicates a high drought risk.",
+                spiFormula: "How is SPI calculated?",
+                formulaNote: "Here <b>P</b> is precipitation for a selected period, <b>μ</b> is long-term average precipitation, and <b>σ</b> is the standard deviation of precipitation.",
+                whyMonths: "Why April–August?",
+                aprText: "<b>April</b> — field preparation and sowing period.",
+                mayText: "<b>May</b> — initial plant growth.",
+                junText: "<b>June</b> — active wheat development.",
+                julText: "<b>July</b> — key yield formation period.",
+                augText: "<b>August</b> — ripening and preparation for harvest.",
+                tip: "Click any weather point on the map. The right panel will show temperature, precipitation, SPI, NDVI and recent drought dynamics.",
+                selectedInfo: "Brief information about the selected weather point",
+                selectedInfoText: "This section shows the main climate indicators for April–August. These months directly affect spring wheat growth.",
+                mainIndicators: "main indicators for",
+                avgTemp: "Average temperature",
+                precipitation: "Precipitation",
+                droughtIndex: "Drought index",
+                ndvi: "Vegetation greenness index",
+                spiFormulaTitle: "SPI formula",
+                spiFormulaNote: "If SPI is negative, precipitation is below the long-term average. If SPI is positive, moisture is above the average level.",
+                monthsComment: "Monthly explanation",
+                monthsCommentText: "<b>April–August</b> is the most important growing season for spring wheat.",
+                april: "April",
+                may: "May",
+                june: "June",
+                july: "July",
+                august: "August",
+                temp: "Temperature",
+                rain: "Precipitation",
+                aprilDesc: "Field preparation and sowing period",
+                mayDesc: "Initial plant growth stage",
+                juneDesc: "Active growth and stem elongation",
+                julyDesc: "Heading and yield formation period",
+                augustDesc: "Ripening and harvest preparation",
+                spiHistory: "SPI dynamics over the last 20 years",
+                loading: "Loading...",
+                historyNotFound: "SPI history not found",
+                spiClassification: "SPI classification"
+            }
+        };
+
+        function getCurrentLang() {
+            return localStorage.getItem("language") || localStorage.getItem("lang") || "kk";
+        }
+
+        function ct(key) {
+            const lang = getCurrentLang();
+            return climateTranslations[lang]?.[key] || climateTranslations.kk[key] || key;
+        }
+
+        function applyClimateTranslations() {
+            const lang = getCurrentLang();
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+
+                if (climateTranslations[lang] && climateTranslations[lang][key]) {
+                    el.innerHTML = climateTranslations[lang][key];
+                }
+            });
+
+            setDefaultPanel();
+        }
+
+        function setDefaultPanel() {
+            document.getElementById("district-name").innerText = ct("chooseStation");
+            document.getElementById("region-name").innerText = ct("clickPoint");
+
+            document.getElementById("panel-body").innerHTML = `
+            <div class="empty">
+                <div class="intro-card">
+                    <div class="intro-title">${ct("whatShows")}</div>
+                    <p>${ct("whatShowsText1")}</p>
+                    <p>${ct("whatShowsText2")}</p>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-title">${ct("spiFormula")}</div>
+                    <div class="formula-box">SPI = (P − μ) / σ</div>
+                    <div class="formula-note">${ct("formulaNote")}</div>
+                </div>
+
+                <div class="month-explain-card">
+                    <div class="month-explain-title">${ct("whyMonths")}</div>
+                    <p>${ct("aprText")}</p>
+                    <p>${ct("mayText")}</p>
+                    <p>${ct("junText")}</p>
+                    <p>${ct("julText")}</p>
+                    <p>${ct("augText")}</p>
+                </div>
+
+                <div class="info-tip">${ct("tip")}</div>
+            </div>
+        `;
+        }
+
+        function initMap() {
+            map = L.map("map").setView([48.2, 67.3], 5);
+
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                maxZoom: 18,
+                attribution: "© OpenStreetMap"
+            }).addTo(map);
+
+            markersLayer = L.layerGroup().addTo(map);
+        }
+
+        function getPointName(item) {
+            return item.station_display || item.station || item.station_name || item.district_display || item.district || ct("selectedStation");
+        }
+
+        function getSpiColor(spi) {
+            spi = Number(spi);
+
+            if (isNaN(spi)) return "#6b7280";
+            if (spi >= 2.0) return "#1d4ed8";
+            if (spi >= 1.5) return "#3b82f6";
+            if (spi >= 1.0) return "#22c55e";
+            if (spi >= 0.3) return "#84cc16";
+            if (spi >= -0.3) return "#facc15";
+            if (spi >= -0.8) return "#f59e0b";
+            if (spi >= -1.5) return "#ea580c";
+            if (spi >= -2.0) return "#dc2626";
+            return "#7f1d1d";
+        }
+
+        function getSpiText(spi) {
+            spi = Number(spi);
+
+            if (isNaN(spi)) return ct("noData");
+            if (spi >= 2.0) return ct("extremeWet");
+            if (spi >= 1.5) return ct("veryWet");
+            if (spi >= 1.0) return ct("moderateWet");
+            if (spi > -1.0) return ct("normal");
+            if (spi > -1.5) return ct("moderateDry");
+            if (spi > -2.0) return ct("veryDry");
+            return ct("extremeDry");
+        }
+
+        async function loadClimateData(year) {
+            selectedYear = Number(year || 2025);
+            const lang = getCurrentLang();
+
+            const response = await fetch(`/api/climate-map/?year=${selectedYear}&lang=${lang}`);
+            currentData = await response.json();
+
+            drawMarkers(currentData);
+            setDefaultPanel();
+        }
+
+        function drawMarkers(data) {
+            markersLayer.clearLayers();
+
+            data.forEach(item => {
+                const lat = Number(item.lat);
+                const lon = Number(item.lon);
+                if (isNaN(lat) || isNaN(lon)) return;
+
+                const spi = item.spi_season;
+                const pointName = getPointName(item);
+
+                const marker = L.circleMarker([lat, lon], {
+                    radius: map.getZoom && map.getZoom() >= 7 ? 12 : 9,
+                    color: "#ffffff",
+                    weight: 2,
+                    fillColor: getSpiColor(spi),
+                    fillOpacity: 0.9,
+                    riseOnHover: true
+                });
+
+                marker.on("click", () => {
+                    showPanel(item);
+                    marker.openPopup();
+                });
+
+                marker.bindTooltip(
+                    `
+                <div style="font-weight:700;">${pointName}</div>
+                <div>SPI: ${spi ?? "-"}</div>
+                <div>${getSpiText(spi)}</div>
+                `,
+                    { direction: "top", opacity: 0.96 }
+                );
+
+                marker.bindPopup(`
+                <b>${pointName}</b><br>
+                ${item.region_display || item.region || ""}<br>
+                SPI: ${spi ?? "-"}<br>
+                ${getSpiText(spi)}
+            `);
+
+                marker.addTo(markersLayer);
+            });
+        }
+
+        function safeNumber(value) {
+            const num = Number(value);
+            return isNaN(num) ? "-" : num.toFixed(1);
+        }
+
+        function monthCard(name, temp, rain, desc) {
+            return `
+            <div class="month-card">
+                <div class="month-name">${name}</div>
+                <div class="month-desc">${desc}</div>
+                <div class="month-line"><span>${ct("temp")}</span><b>${safeNumber(temp)} °C</b></div>
+                <div class="month-line"><span>${ct("rain")}</span><b>${safeNumber(rain)} мм</b></div>
+            </div>
+        `;
+        }
+
+        function showPanel(item) {
+            const pointName = getPointName(item);
+
+            document.getElementById("district-name").innerText = pointName;
+            document.getElementById("region-name").innerText = item.region_display || item.region || "";
+
+            const temps = [item.temp_apr, item.temp_may, item.temp_jun, item.temp_jul, item.temp_aug].map(Number).filter(x => !isNaN(x));
+            const rains = [item.precip_apr, item.precip_may, item.precip_jun, item.precip_jul, item.precip_aug].map(Number).filter(x => !isNaN(x));
+
+            const avgTemp = temps.length ? temps.reduce((a, b) => a + b, 0) / temps.length : null;
+            const totalRain = rains.length ? rains.reduce((a, b) => a + b, 0) : null;
+
+            document.getElementById("panel-body").innerHTML = `
+            <div class="intro-card">
+                <div class="intro-title">${ct("selectedInfo")}</div>
+                <p>${ct("selectedInfoText")}</p>
+            </div>
+
+            <div class="climate-card">
+                <div class="label">${item.year} ${ct("mainIndicators")}</div>
+
+                <div class="big-row">
+                    <div class="big-metric">
+                        <div class="metric-label">${ct("avgTemp")}</div>
+                        <span class="metric-value">${avgTemp === null ? "-" : avgTemp.toFixed(1)}</span>
+                        <span class="metric-unit">°C</span>
+                    </div>
+
+                    <div class="big-metric">
+                        <div class="metric-label">${ct("precipitation")}</div>
+                        <span class="metric-value">${totalRain === null ? "-" : totalRain.toFixed(1)}</span>
+                        <span class="metric-unit">мм</span>
+                    </div>
+                </div>
+
+                <div class="big-row" style="margin-top:14px;">
+                    <div class="big-metric">
+                        <div class="metric-label">${ct("droughtIndex")}</div>
+                        <span class="metric-value">${item.spi_season ?? "-"}</span>
+                        <div class="metric-unit">${getSpiText(item.spi_season)}</div>
+                    </div>
+
+                    <div class="big-metric">
+                        <div class="metric-label">${ct("ndvi")}</div>
+                        <span class="metric-value">${item.ndvi_season ?? "-"}</span>
+                        <div class="metric-unit">NDVI</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="formula-card">
+                <div class="formula-title">${ct("spiFormulaTitle")}</div>
+                <div class="formula-box">SPI = (P − μ) / σ</div>
+                <div class="formula-note">${ct("spiFormulaNote")}</div>
+            </div>
+
+            <div class="month-explain-card">
+                <div class="month-explain-title">${ct("monthsComment")}</div>
+                <p>${ct("monthsCommentText")}</p>
+            </div>
+
+            <div class="month-grid">
+                ${monthCard(ct("april"), item.temp_apr, item.precip_apr, ct("aprilDesc"))}
+                ${monthCard(ct("may"), item.temp_may, item.precip_may, ct("mayDesc"))}
+                ${monthCard(ct("june"), item.temp_jun, item.precip_jun, ct("juneDesc"))}
+                ${monthCard(ct("july"), item.temp_jul, item.precip_jul, ct("julyDesc"))}
+                ${monthCard(ct("august"), item.temp_aug, item.precip_aug, ct("augustDesc"))}
+            </div>
+
+            <div class="spi-history-card">
+                <div class="spi-history-title">${ct("spiHistory")}</div>
+                <div id="spi-history">${ct("loading")}</div>
+            </div>
+
+            <div class="spi-classification">
+                <div class="spi-classification-title">${ct("spiClassification")}</div>
+                <div class="spi-class-row"><span>≥ 2.0</span><b>${ct("extremeWet")}</b></div>
+                <div class="spi-class-row"><span>1.5 – 2.0</span><b>${ct("veryWet")}</b></div>
+                <div class="spi-class-row"><span>1.0 – 1.5</span><b>${ct("moderateWet")}</b></div>
+                <div class="spi-class-row"><span>-1.0 – 1.0</span><b>${ct("normal")}</b></div>
+                <div class="spi-class-row"><span>-1.5 – -1.0</span><b>${ct("moderateDry")}</b></div>
+                <div class="spi-class-row"><span>-2.0 – -1.5</span><b>${ct("veryDry")}</b></div>
+                <div class="spi-class-row"><span>≤ -2.0</span><b>${ct("extremeDry")}</b></div>
+            </div>
+        `;
+
+            loadSpiHistory(item);
+        }
+
+        async function loadSpiHistory(item) {
+            const lang = getCurrentLang();
+
+            const url =
+                `/api/climate-history/?region=${encodeURIComponent(item.region)}` +
+                `&district=${encodeURIComponent(item.district)}` +
+                `&lang=${lang}`;
+
+            const response = await fetch(url);
+            let history = await response.json();
+
+            history = history
+                .filter(x => x.spi !== null && x.year >= 2005)
+                .slice(-20);
+
+            if (!history.length) {
+                document.getElementById("spi-history").innerHTML = ct("historyNotFound");
+                return;
+            }
+
+            const maxAbs = Math.max(...history.map(x => Math.abs(Number(x.spi)))) || 1;
+
+            const html = `
+            <div class="spi-bars">
+                ${history.map(x => {
+                const spi = Number(x.spi);
+                const h = Math.max(6, Math.abs(spi) / maxAbs * 95);
+
+                return `
+                        <div class="spi-bar-wrap" title="${x.year}: SPI ${spi}">
+                            <div class="spi-bar" style="height:${h}px; background:${getSpiColor(spi)};"></div>
+                            <div class="spi-year">${x.year}</div>
+                        </div>
+                    `;
+            }).join("")}
+            </div>
+        `;
+
+            document.getElementById("spi-history").innerHTML = html;
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            initMap();
+
+            const langSelect = document.getElementById("language-select");
+            const savedLang = getCurrentLang();
+            langSelect.value = savedLang;
+
+            const yearSelect = document.getElementById("year-select");
+            yearSelect.innerHTML = "";
+
+            for (let y = 2000; y <= 2026; y++) {
+                const option = document.createElement("option");
+                option.value = String(y);
+                option.textContent = String(y);
+
+                if (y === 2025) option.selected = true;
+                yearSelect.appendChild(option);
+            }
+
+            yearSelect.value = "2025";
+
+            applyClimateTranslations();
+            loadClimateData("2025");
+
+            yearSelect.addEventListener("change", function () {
+                loadClimateData(this.value || "2025");
+            });
+
+            langSelect.addEventListener("change", function () {
+                localStorage.setItem("language", this.value);
+                localStorage.setItem("lang", this.value);
+
+                applyClimateTranslations();
+                loadClimateData(yearSelect.value || "2025");
+            });
+        });
+    </script>
+
+    <script src="/static/main/js/translate.js"></script>
+
+</body>
+
+</html>

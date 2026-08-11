@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AgroClimate Forecast</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7ef;
+            color: #1f2933;
+        }
+
+        header {
+            background: linear-gradient(90deg, #ffffff, #edf6e4);
+            padding: 22px 50px;
+            border-bottom: 1px solid #d9e6c8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 18px rgba(31, 41, 51, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #2f6f2d;
+        }
+
+        nav {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1f2933;
+            font-weight: 700;
+            padding: 10px 16px;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #e4efd8;
+            color: #2f6f2d;
+        }
+
+        .hero {
+            padding: 80px 70px 50px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.08;
+            margin-bottom: 24px;
+            color: #1f2933;
+        }
+
+        .hero h1 span {
+            color: #4f8f3a;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #6b7280;
+            margin-bottom: 32px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 16px 24px;
+            border-radius: 16px;
+            font-weight: 700;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #4f8f3a;
+            color: white;
+            box-shadow: 0 10px 24px rgba(79, 143, 58, 0.22);
+        }
+
+        .btn-primary:hover {
+            background: #2f6f2d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #2f6f2d;
+            border: 1px solid #d9e6c8;
+        }
+
+        .btn-secondary:hover {
+            background: #edf6e4;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 30px;
+            padding: 32px;
+            border: 1px solid #d9e6c8;
+            box-shadow: 0 16px 38px rgba(31, 41, 51, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::after {
+            content: "🌾";
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+            font-size: 90px;
+            opacity: 0.08;
+        }
+
+        .hero-card-title {
+            color: #6b7280;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #edf0e8;
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-name {
+            color: #6b7280;
+            font-weight: 700;
+        }
+
+        .metric-value {
+            font-size: 30px;
+            font-weight: 800;
+            color: #4f8f3a;
+        }
+
+        .metric-desc {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .section {
+            padding: 40px 70px 80px;
+        }
+
+        .section-title {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            color: #1f2933;
+        }
+
+        .section-sub {
+            color: #6b7280;
+            line-height: 1.7;
+            margin-bottom: 34px;
+            max-width: 850px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #d9e6c8;
+            border-radius: 26px;
+            padding: 28px;
+            box-shadow: 0 10px 26px rgba(31, 41, 51, 0.06);
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #1f2933;
+        }
+
+        .card p {
+            color: #6b7280;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .step {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #d9e6c8;
+            padding: 24px;
+            box-shadow: 0 8px 20px rgba(31, 41, 51, 0.05);
+        }
+
+        .step-number {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #4f8f3a;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .step h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #6b7280;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .info-banner {
+            margin-top: 30px;
+            background: linear-gradient(135deg, #4f8f3a, #2f6f2d);
+            border-radius: 30px;
+            padding: 34px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .info-banner h3 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .info-banner p {
+            line-height: 1.7;
+            max-width: 700px;
+            opacity: 0.92;
+        }
+
+        .footer {
+            padding: 30px;
+            text-align: center;
+            color: #6b7280;
+            border-top: 1px solid #d9e6c8;
+            background: white;
+        }
+
+        .lang-select {
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid #d9e6c8;
+            padding: 0 12px;
+            font-weight: 700;
+            background: white;
+            cursor: pointer;
+        }
+
+        @media(max-width:1100px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:700px) {
+            header {
+                padding: 20px;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .hero {
+                padding: 40px 24px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .section {
+                padding: 20px 24px 50px;
+            }
+        }
+
+        html {
+            font-size: 18px;
+        }
+
+        body {
+            zoom: 1.15;
+        }
+
+        /* NAVBAR */
+        nav a {
+            font-size: 17px !important;
+            padding: 14px 18px !important;
+        }
+
+        /* ЛОГО */
+        .logo {
+            font-size: 34px !important;
+        }
+
+        .subtitle {
+            font-size: 18px !important;
+        }
+
+        /* ГЛАВНЫЙ TITLE */
+        .hero-title,
+        h1 {
+            font-size: 64px !important;
+            line-height: 1.15 !important;
+        }
+
+        /* ОПИСАНИЕ */
+        .hero-description,
+        p {
+            font-size: 20px !important;
+            line-height: 1.8 !important;
+        }
+
+        /* BUTTON */
+        button,
+        .btn,
+        .hero-buttons a {
+            font-size: 18px !important;
+            padding: 16px 28px !important;
+            border-radius: 16px !important;
+        }
+
+        /* CARDS */
+        .card,
+        .feature-card,
+        .metric-card {
+            padding: 28px !important;
+            border-radius: 24px !important;
+        }
+
+        /* CARD TITLE */
+        .card h3,
+        .feature-card h3 {
+            font-size: 28px !important;
+        }
+
+        /* CARD TEXT */
+        .card p,
+        .feature-card p {
+            font-size: 18px !important;
+        }
+
+        /* METRICS */
+        .metric-value {
+            font-size: 48px !important;
+        }
+
+        .metric-label {
+            font-size: 16px !important;
+        }
+
+        /* SELECT */
+        select {
+            font-size: 18px !important;
+            height: 52px !important;
+            padding: 0 18px !important;
+        }
+
+        /* SECTION TITLE */
+        .section-title,
+        h2 {
+            font-size: 46px !important;
+        }
+
+        /* STEP CARDS */
+        .step-card {
+            padding: 24px !important;
+        }
+
+        .step-card h4 {
+            font-size: 24px !important;
+        }
+
+        .step-card p {
+            font-size: 17px !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🌾 AgroClimate Forecast</div>
+
+        <nav>
+            <a href="/" class="active" data-i18n="home">Басты бет</a>
+            <a href="/climate/" data-i18n="climate">Құрғақшылық картасы</a>
+            <a href="/yield-map/" data-i18n="yield">Өнім болжамы</a>
+            <a href="/farmer/" data-i18n="farmer">Фермер есебі</a>
+            <a href="/analytics/" data-i18n="analytics">Графиктер</a>
+        </nav>
+
+        <select id="language-select" class="lang-select">
+            <option value="kk">Қазақша</option>
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+        </select>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>
+                <span data-i18n="homeHeroLine1">Қазақстан бойынша</span>
+                <span data-i18n="homeHeroLine2">жаздық бидай өнімділігін</span>
+                <span data-i18n="homeHeroLine3">болжау жүйесі</span>
+            </h1>
+
+            <p data-i18n="homeHeroText">
+                AgroClimate Forecast — климаттық, спутниктік және аграрлық деректер негізінде
+                Қазақстан аудандары бойынша бидай өнімділігін болжайтын интеллектуалды веб-жүйе.
+                Жүйе температура, жауын-шашын, NDVI, SPI, топырақ және тыңайтқыш
+                факторларын талдап, өнім көлемін алдын ала есептейді.
+            </p>
+
+            <div class="buttons">
+                <a href="/yield-map/" class="btn btn-primary" data-i18n="openYieldMap">
+                     Өнімділік картасын ашу
+                </a>
+
+                <a href="/climate/" class="btn btn-secondary" data-i18n="openClimateMap">
+                     Климат картасын көру
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-card-title" data-i18n="modelAccuracy">
+                Модель дәлдігі
+            </div>
+
+            <div class="metric">
+                <div>
+                    <div class="metric-name">R²</div>
+                    <div class="metric-desc" data-i18n="r2Desc">
+                        Модельдің түсіндіру қабілеті
+                    </div>
+                </div>
+                <div class="metric-value">0.92</div>
+            </div>
+
+            <div class="metric">
+                <div>
+                    <div class="metric-name">MAE</div>
+                    <div class="metric-desc" data-i18n="maeDesc">
+                        Орташа абсолют қате
+                    </div>
+                </div>
+                <div class="metric-value">0.95</div>
+            </div>
+
+            <div class="metric">
+                <div>
+                    <div class="metric-name">RMSE</div>
+                    <div class="metric-desc" data-i18n="rmseDesc">
+                        Орташа квадраттық қате
+                    </div>
+                </div>
+                <div class="metric-value">1.44</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-title" data-i18n="featuresTitle">
+            Жүйенің негізгі мүмкіндіктері
+        </div>
+
+        <div class="section-sub" data-i18n="featuresSub">
+            Жүйе климаттық өзгерістерді, құрғақшылық тәуекелдерін және
+            ауыл шаруашылығы өнімділігін талдау үшін бірнеше интерактивті құралдарды ұсынады.
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon"> </div>
+                <h3 data-i18n="featureClimateTitle">Климат картасы</h3>
+                <p data-i18n="featureClimateText">
+                    Әр аудан бойынша температура, жауын-шашын,
+                    SPI құрғақшылық индексі және NDVI мәндерін
+                    интерактивті карта арқылы көруге болады.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"> </div>
+                <h3 data-i18n="featureYieldTitle">Өнімділік болжамы</h3>
+                <p data-i18n="featureYieldText">
+                    2000–2025 жылдардағы нақты өнім мен
+                    модельдік болжам салыстырылады.
+                    2026 жыл үшін болашақ өнім болжамы беріледі.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"> </div>
+                <h3 data-i18n="featureMlTitle">Machine Learning</h3>
+                <p data-i18n="featureMlText">
+                    Жүйе XGBoost алгоритмін пайдаланып,
+                    NDVI, климат, жел, топырақ және тыңайтқыш
+                    факторлары арқылы өнімді болжайды.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-title" data-i18n="workTitle">
+            Жүйе қалай жұмыс істейді?
+        </div>
+
+        <div class="section-sub" data-i18n="workSub">
+            Деректер бірнеше кезең арқылы өңделіп,
+            машиналық оқыту арқылы өнімділік болжамы есептеледі.
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4 data-i18n="step1Title">Деректерді жинау</h4>
+                <p data-i18n="step1Text">
+                    Климат, NDVI, SPI, топырақ және тыңайтқыш
+                    деректері бірнеше ақпарат көздерінен жиналады.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4 data-i18n="step2Title">Өңдеу және талдау</h4>
+                <p data-i18n="step2Text">
+                    Деректер тазаланып,
+                    машиналық оқытуға дайын форматқа келтіріледі.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4 data-i18n="step3Title">Модельді оқыту</h4>
+                <p data-i18n="step3Text">
+                    XGBoost алгоритмі тарихи өнімділік
+                    мәліметтері негізінде оқытылады.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <h4 data-i18n="step4Title">Болжам жасау</h4>
+                <p data-i18n="step4Text">
+                    Жүйе әр аудан бойынша
+                    өнім көлемін автоматты түрде болжайды.
+                </p>
+            </div>
+        </div>
+
+        <div class="info-banner">
+            <div>
+                <h3 data-i18n="bannerTitle">
+                    Қазақстан ауыл шаруашылығына арналған жүйе
+                </h3>
+
+                <p data-i18n="bannerText">
+                    Бұл веб-жүйе фермерлерге, зерттеушілерге,
+                    студенттерге және агроаналитиктерге
+                    климаттық тәуекелдерді бағалап,
+                    өнімділікті алдын ала болжауға көмектеседі.
+                </p>
+            </div>
+
+            <a href="/analytics/" class="btn btn-secondary" data-i18n="openAnalytics">
+                📊 Аналитиканы ашу
+            </a>
+        </div>
+    </section>
+
+    <div class="footer" data-i18n="footerText">
+        © 2026 AgroClimate Forecast — Қазақстан бойынша өнімділік болжау платформасы
+    </div>
+
+    <script>
+        const homeTranslations = {
+            kk: {
+                homeHeroLine1: "Қазақстан бойынша",
+                homeHeroLine2: "жаздық бидай өнімділігін",
+                homeHeroLine3: "болжау жүйесі",
+                homeHeroText: "AgroClimate Forecast — климаттық, спутниктік және аграрлық деректер негізінде Қазақстан аудандары бойынша бидай өнімділігін болжайтын интеллектуалды веб-жүйе. Жүйе температура, жауын-шашын, NDVI, SPI, топырақ және тыңайтқыш факторларын талдап, өнім көлемін алдын ала есептейді.",
+                openYieldMap: " Өнімділік картасын ашу",
+                openClimateMap: " Климат картасын көру",
+                modelAccuracy: "Модель дәлдігі",
+                r2Desc: "Модельдің түсіндіру қабілеті",
+                maeDesc: "Орташа абсолют қате",
+                rmseDesc: "Орташа квадраттық қате",
+                featuresTitle: "Жүйенің негізгі мүмкіндіктері",
+                featuresSub: "Жүйе климаттық өзгерістерді, құрғақшылық тәуекелдерін және ауыл шаруашылығы өнімділігін талдау үшін бірнеше интерактивті құралдарды ұсынады.",
+                featureClimateTitle: "Климат картасы",
+                featureClimateText: "Әр аудан бойынша температура, жауын-шашын, SPI құрғақшылық индексі және NDVI мәндерін интерактивті карта арқылы көруге болады.",
+                featureYieldTitle: "Өнімділік болжамы",
+                featureYieldText: "2000–2025 жылдардағы нақты өнім мен модельдік болжам салыстырылады. 2026 жыл үшін болашақ өнім болжамы беріледі.",
+                featureMlTitle: "Machine Learning",
+                featureMlText: "Жүйе XGBoost алгоритмін пайдаланып, NDVI, климат, жел, топырақ және тыңайтқыш факторлары арқылы өнімді болжайды.",
+                workTitle: "Жүйе қалай жұмыс істейді?",
+                workSub: "Деректер бірнеше кезең арқылы өңделіп, машиналық оқыту арқылы өнімділік болжамы есептеледі.",
+                step1Title: "Деректерді жинау",
+                step1Text: "Климат, NDVI, SPI, топырақ және тыңайтқыш деректері бірнеше ақпарат көздерінен жиналады.",
+                step2Title: "Өңдеу және талдау",
+                step2Text: "Деректер тазаланып, машиналық оқытуға дайын форматқа келтіріледі.",
+                step3Title: "Модельді оқыту",
+                step3Text: "XGBoost алгоритмі тарихи өнімділік мәліметтері негізінде оқытылады.",
+                step4Title: "Болжам жасау",
+                step4Text: "Жүйе әр аудан бойынша өнім көлемін автоматты түрде болжайды.",
+                bannerTitle: "Қазақстан ауыл шаруашылығына арналған жүйе",
+                bannerText: "Бұл веб-жүйе фермерлерге, зерттеушілерге, студенттерге және агроаналитиктерге климаттық тәуекелдерді бағалап, өнімділікті алдын ала болжауға көмектеседі.",
+                openAnalytics: "📊 Аналитиканы ашу",
+                footerText: "© 2026 AgroClimate Forecast — Қазақстан бойынша өнімділік болжау платформасы"
+            },
+
+            ru: {
+                homeHeroLine1: "Система прогнозирования",
+                homeHeroLine2: "урожайности яровой пшеницы",
+                homeHeroLine3: "по Казахстану",
+                homeHeroText: "AgroClimate Forecast — интеллектуальная веб-система, прогнозирующая урожайность пшеницы по районам Казахстана на основе климатических, спутниковых и аграрных данных. Система анализирует температуру, осадки, NDVI, SPI, почву и удобрения, чтобы заранее оценить уровень урожайности.",
+                openYieldMap: " Открыть карту урожайности",
+                openClimateMap: " Посмотреть климатическую карту",
+                modelAccuracy: "Точность модели",
+                r2Desc: "Объясняющая способность модели",
+                maeDesc: "Средняя абсолютная ошибка",
+                rmseDesc: "Среднеквадратичная ошибка",
+                featuresTitle: "Основные возможности системы",
+                featuresSub: "Система предоставляет несколько интерактивных инструментов для анализа климатических изменений, рисков засухи и сельскохозяйственной продуктивности.",
+                featureClimateTitle: "Климатическая карта",
+                featureClimateText: "По каждому району можно посмотреть температуру, осадки, индекс засухи SPI и значения NDVI на интерактивной карте.",
+                featureYieldTitle: "Прогноз урожайности",
+                featureYieldText: "Сравниваются фактические данные за 2000–2025 годы и прогноз модели. Для 2026 года отображается будущий прогноз урожайности.",
+                featureMlTitle: "Machine Learning",
+                featureMlText: "Система использует алгоритм XGBoost и прогнозирует урожайность на основе NDVI, климата, ветра, почвы и удобрений.",
+                workTitle: "Как работает система?",
+                workSub: "Данные проходят несколько этапов обработки, после чего урожайность рассчитывается с помощью машинного обучения.",
+                step1Title: "Сбор данных",
+                step1Text: "Климатические, NDVI, SPI, почвенные и удобренческие данные собираются из нескольких источников.",
+                step2Title: "Обработка и анализ",
+                step2Text: "Данные очищаются и приводятся к формату, пригодному для машинного обучения.",
+                step3Title: "Обучение модели",
+                step3Text: "Алгоритм XGBoost обучается на основе исторических данных об урожайности.",
+                step4Title: "Формирование прогноза",
+                step4Text: "Система автоматически прогнозирует урожайность по каждому району.",
+                bannerTitle: "Система для сельского хозяйства Казахстана",
+                bannerText: "Эта веб-система помогает фермерам, исследователям, студентам и агроаналитикам оценивать климатические риски и заранее прогнозировать урожайность.",
+                openAnalytics: "📊 Открыть аналитику",
+                footerText: "© 2026 AgroClimate Forecast — платформа прогнозирования урожайности по Казахстану"
+            },
+
+            en: {
+                homeHeroLine1: "Spring wheat yield",
+                homeHeroLine2: "forecasting system",
+                homeHeroLine3: "for Kazakhstan",
+                homeHeroText: "AgroClimate Forecast is an intelligent web system that predicts wheat yield across Kazakhstan districts using climate, satellite and agricultural data. The system analyzes temperature, precipitation, NDVI, SPI, soil and fertilizer factors to estimate yield in advance.",
+                openYieldMap: "🌾 Open yield map",
+                openClimateMap: "🌦️ View climate map",
+                modelAccuracy: "Model accuracy",
+                r2Desc: "Model explanatory power",
+                maeDesc: "Mean absolute error",
+                rmseDesc: "Root mean squared error",
+                featuresTitle: "Main system features",
+                featuresSub: "The system provides several interactive tools for analyzing climate change, drought risks and agricultural productivity.",
+                featureClimateTitle: "Climate map",
+                featureClimateText: "For each district, users can view temperature, precipitation, SPI drought index and NDVI values on an interactive map.",
+                featureYieldTitle: "Yield forecast",
+                featureYieldText: "Actual yield from 2000–2025 is compared with model predictions. For 2026, the system provides a future yield forecast.",
+                featureMlTitle: "Machine Learning",
+                featureMlText: "The system uses the XGBoost algorithm to predict yield based on NDVI, climate, wind, soil and fertilizer factors.",
+                workTitle: "How does the system work?",
+                workSub: "Data are processed through several stages, then yield is estimated using machine learning.",
+                step1Title: "Data collection",
+                step1Text: "Climate, NDVI, SPI, soil and fertilizer data are collected from multiple sources.",
+                step2Title: "Processing and analysis",
+                step2Text: "The data are cleaned and transformed into a format suitable for machine learning.",
+                step3Title: "Model training",
+                step3Text: "The XGBoost algorithm is trained using historical yield data.",
+                step4Title: "Prediction",
+                step4Text: "The system automatically forecasts yield for each district.",
+                bannerTitle: "A system for Kazakhstan agriculture",
+                bannerText: "This web system helps farmers, researchers, students and agro-analysts assess climate risks and forecast yield in advance.",
+                openAnalytics: "📊 Open analytics",
+                footerText: "© 2026 AgroClimate Forecast — yield forecasting platform for Kazakhstan"
+            }
+        };
+
+        function getCurrentLang() {
+            return localStorage.getItem("language") || localStorage.getItem("lang") || "kk";
+        }
+
+        function applyHomeTranslations() {
+            const lang = getCurrentLang();
+
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+
+                if (homeTranslations[lang] && homeTranslations[lang][key]) {
+                    el.innerHTML = homeTranslations[lang][key];
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const select = document.getElementById("language-select");
+            const savedLang = getCurrentLang();
+
+            select.value = savedLang;
+            applyHomeTranslations();
+
+            select.addEventListener("change", function () {
+                localStorage.setItem("language", this.value);
+                localStorage.setItem("lang", this.value);
+                applyHomeTranslations();
+            });
+        });
+    </script>
+
+    <script src="/static/main/js/translate.js"></script>
+
+</body>
+
+</html>

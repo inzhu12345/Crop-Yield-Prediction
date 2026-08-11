@@ -1,0 +1,1094 @@
+{
+    "2000": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 52.06
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 10.93
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 3.88
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 3.8
+        },
+        {
+            "name": "temp May",
+            "value": 2.18
+        },
+        {
+            "name": "ndvi May",
+            "value": 2.13
+        },
+        {
+            "name": "temp Jun",
+            "value": 1.51
+        },
+        {
+            "name": "Жел жылдамдығы",
+            "value": 1.37
+        },
+        {
+            "name": "Құрғақшылық индексі early",
+            "value": 1.37
+        },
+        {
+            "name": "ndvi Jul anomaly",
+            "value": 1.37
+        }
+    ],
+    "2001": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 59.95
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 11.21
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 4.18
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 3.17
+        },
+        {
+            "name": "ndvi May",
+            "value": 1.88
+        },
+        {
+            "name": "Жылу және ылғал стрессі",
+            "value": 1.74
+        },
+        {
+            "name": "ndvi growth Apr Jul",
+            "value": 1.32
+        },
+        {
+            "name": "temp Jun",
+            "value": 1.12
+        },
+        {
+            "name": "wind Jun",
+            "value": 1.08
+        },
+        {
+            "name": "ndvi Apr",
+            "value": 0.88
+        }
+    ],
+    "2002": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 57.49
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 5.86
+        },
+        {
+            "name": "temp May",
+            "value": 4.27
+        },
+        {
+            "name": "temp Apr",
+            "value": 3.29
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 2.91
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 2.19
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 1.86
+        },
+        {
+            "name": "temp Jul",
+            "value": 1.64
+        },
+        {
+            "name": "Ерте маусым жауын-шашыны",
+            "value": 1.35
+        },
+        {
+            "name": "wind Aug",
+            "value": 1.08
+        }
+    ],
+    "2003": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 58.96
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 7.96
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 3.87
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 2.91
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 2.73
+        },
+        {
+            "name": "temp Apr",
+            "value": 2.32
+        },
+        {
+            "name": "temp Jun",
+            "value": 2.08
+        },
+        {
+            "name": "Жел жылдамдығы",
+            "value": 1.56
+        },
+        {
+            "name": "wind Apr",
+            "value": 1.33
+        },
+        {
+            "name": "temp Aug",
+            "value": 1.18
+        }
+    ],
+    "2004": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 59.61
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 9.08
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 4.22
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 2.89
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 2.76
+        },
+        {
+            "name": "temp Jun",
+            "value": 1.54
+        },
+        {
+            "name": "Жел жылдамдығы",
+            "value": 1.52
+        },
+        {
+            "name": "wind Apr",
+            "value": 1.37
+        },
+        {
+            "name": "temp Apr",
+            "value": 1.3
+        },
+        {
+            "name": "wind Jun",
+            "value": 1.25
+        }
+    ],
+    "2005": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 58.33
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 10.57
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 5.21
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 3.75
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 2.06
+        },
+        {
+            "name": "ndvi May",
+            "value": 2.01
+        },
+        {
+            "name": "temp Jun",
+            "value": 1.13
+        },
+        {
+            "name": "ndvi Jul anomaly",
+            "value": 1.1
+        },
+        {
+            "name": "Жел жылдамдығы",
+            "value": 1.06
+        },
+        {
+            "name": "temp Jul",
+            "value": 0.98
+        }
+    ],
+    "2006": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 52.23
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 8.26
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 5.05
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 3.54
+        },
+        {
+            "name": "temp Jun",
+            "value": 2.32
+        },
+        {
+            "name": "ndvi May",
+            "value": 1.63
+        },
+        {
+            "name": "wind Jun",
+            "value": 1.54
+        },
+        {
+            "name": "temp Jul",
+            "value": 1.52
+        },
+        {
+            "name": "temp Aug",
+            "value": 1.44
+        },
+        {
+            "name": "Жылу және ылғал стрессі",
+            "value": 1.24
+        }
+    ],
+    "2007": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 62.69
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 7.39
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 5.42
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 3.63
+        },
+        {
+            "name": "ndvi May",
+            "value": 2.23
+        },
+        {
+            "name": "wind Jun",
+            "value": 1.99
+        },
+        {
+            "name": "temp Jun",
+            "value": 1.25
+        },
+        {
+            "name": "temp Jul",
+            "value": 1.2
+        },
+        {
+            "name": "Жылу және ылғал стрессі",
+            "value": 1.14
+        },
+        {
+            "name": "temp Apr",
+            "value": 0.94
+        }
+    ],
+    "2008": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 51.71
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 9.57
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 4.51
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 3.54
+        },
+        {
+            "name": "ndvi May",
+            "value": 2.46
+        },
+        {
+            "name": "Құрғақшылық индексі May",
+            "value": 2.33
+        },
+        {
+            "name": "Жел жылдамдығы",
+            "value": 1.93
+        },
+        {
+            "name": "ndvi Jul anomaly",
+            "value": 1.47
+        },
+        {
+            "name": "temp Jun",
+            "value": 1.33
+        },
+        {
+            "name": "wind Apr",
+            "value": 1.28
+        }
+    ],
+    "2009": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 58.49
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 6.47
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 5.96
+        },
+        {
+            "name": "temp Jun",
+            "value": 4.11
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 3.23
+        },
+        {
+            "name": "temp Jul",
+            "value": 2.0
+        },
+        {
+            "name": "ndvi May",
+            "value": 1.69
+        },
+        {
+            "name": "ndvi growth Apr Jul",
+            "value": 1.61
+        },
+        {
+            "name": "Жылу және ылғал стрессі",
+            "value": 1.51
+        },
+        {
+            "name": "ndvi Jul anomaly",
+            "value": 1.06
+        }
+    ],
+    "2010": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 51.08
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 6.02
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 4.45
+        },
+        {
+            "name": "temp Jun",
+            "value": 4.37
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 3.31
+        },
+        {
+            "name": "temp Apr",
+            "value": 3.08
+        },
+        {
+            "name": "ndvi Jul anomaly",
+            "value": 2.38
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 1.94
+        },
+        {
+            "name": "temp May",
+            "value": 1.92
+        },
+        {
+            "name": "temp Jul",
+            "value": 1.64
+        }
+    ],
+    "2011": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 49.72
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 5.43
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 4.47
+        },
+        {
+            "name": "ndvi Jul anomaly",
+            "value": 4.11
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 2.44
+        },
+        {
+            "name": "fert temp",
+            "value": 2.2
+        },
+        {
+            "name": "ndvi May",
+            "value": 2.06
+        },
+        {
+            "name": "temp Jun",
+            "value": 2.05
+        },
+        {
+            "name": "temp Jul",
+            "value": 2.03
+        },
+        {
+            "name": "Жылу және ылғал стрессі",
+            "value": 1.95
+        }
+    ],
+    "2012": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 57.21
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 9.31
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 5.06
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 4.59
+        },
+        {
+            "name": "temp Jun",
+            "value": 4.5
+        },
+        {
+            "name": "ndvi Jul anomaly",
+            "value": 2.26
+        },
+        {
+            "name": "ndvi May",
+            "value": 1.62
+        },
+        {
+            "name": "temp Jul",
+            "value": 1.24
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 1.08
+        },
+        {
+            "name": "ndvi growth Apr Jul",
+            "value": 0.92
+        }
+    ],
+    "2013": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 47.6
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 4.35
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 4.07
+        },
+        {
+            "name": "ndvi Apr",
+            "value": 3.63
+        },
+        {
+            "name": "ndvi May",
+            "value": 3.55
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 3.41
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 2.71
+        },
+        {
+            "name": "Ерте маусым жауын-шашыны",
+            "value": 2.27
+        },
+        {
+            "name": "ndvi Jul anomaly",
+            "value": 1.79
+        },
+        {
+            "name": "temp Jun",
+            "value": 1.69
+        }
+    ],
+    "2014": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 52.48
+        },
+        {
+            "name": "ndvi May",
+            "value": 5.78
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 4.73
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 4.53
+        },
+        {
+            "name": "temp Jul",
+            "value": 3.7
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 3.65
+        },
+        {
+            "name": "ndvi Apr",
+            "value": 2.56
+        },
+        {
+            "name": "temp Jun",
+            "value": 1.95
+        },
+        {
+            "name": "Ерте маусым жауын-шашыны",
+            "value": 1.48
+        },
+        {
+            "name": "wind Aug",
+            "value": 1.34
+        }
+    ],
+    "2015": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 61.82
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 5.64
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 4.25
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 3.65
+        },
+        {
+            "name": "temp Jun",
+            "value": 2.49
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 2.3
+        },
+        {
+            "name": "ndvi Apr",
+            "value": 1.83
+        },
+        {
+            "name": "temp Jul",
+            "value": 1.81
+        },
+        {
+            "name": "ndvi May",
+            "value": 1.37
+        },
+        {
+            "name": "ndvi Jul anomaly",
+            "value": 1.24
+        }
+    ],
+    "2016": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 62.21
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 4.91
+        },
+        {
+            "name": "ndvi May",
+            "value": 3.54
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 3.18
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 2.15
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 1.7
+        },
+        {
+            "name": "Жел жылдамдығы",
+            "value": 1.57
+        },
+        {
+            "name": "ndvi Apr",
+            "value": 1.56
+        },
+        {
+            "name": "temp Aug",
+            "value": 1.43
+        },
+        {
+            "name": "wind Aug",
+            "value": 1.28
+        }
+    ],
+    "2017": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 62.55
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 4.37
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 4.01
+        },
+        {
+            "name": "ndvi May",
+            "value": 3.01
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 2.85
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 2.58
+        },
+        {
+            "name": "temp Jul",
+            "value": 1.67
+        },
+        {
+            "name": "temp Jun",
+            "value": 0.97
+        },
+        {
+            "name": "fert temp",
+            "value": 0.97
+        },
+        {
+            "name": "temp Apr",
+            "value": 0.97
+        }
+    ],
+    "2018": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 63.71
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 5.98
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 3.86
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 2.54
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 2.52
+        },
+        {
+            "name": "temp Jul",
+            "value": 2.22
+        },
+        {
+            "name": "ndvi May",
+            "value": 1.6
+        },
+        {
+            "name": "temp Jun",
+            "value": 1.57
+        },
+        {
+            "name": "ndvi Jul anomaly",
+            "value": 1.32
+        },
+        {
+            "name": "wind Jun",
+            "value": 1.14
+        }
+    ],
+    "2019": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 58.2
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 7.05
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 4.36
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 3.16
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 2.53
+        },
+        {
+            "name": "ndvi May",
+            "value": 2.22
+        },
+        {
+            "name": "ndvi Jul anomaly",
+            "value": 1.79
+        },
+        {
+            "name": "temp Jul",
+            "value": 1.49
+        },
+        {
+            "name": "ndvi Apr",
+            "value": 1.23
+        },
+        {
+            "name": "ndvi growth Apr Jul",
+            "value": 1.22
+        }
+    ],
+    "2020": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 59.0
+        },
+        {
+            "name": "ndvi May",
+            "value": 4.52
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 3.97
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 3.34
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 2.81
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 2.34
+        },
+        {
+            "name": "ndvi Apr",
+            "value": 1.88
+        },
+        {
+            "name": "Ерте маусым жауын-шашыны",
+            "value": 1.73
+        },
+        {
+            "name": "fert temp",
+            "value": 1.56
+        },
+        {
+            "name": "temp Jul",
+            "value": 1.41
+        }
+    ],
+    "2021": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 59.27
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 6.52
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 4.01
+        },
+        {
+            "name": "temp Jun",
+            "value": 3.83
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 2.93
+        },
+        {
+            "name": "ndvi May",
+            "value": 2.24
+        },
+        {
+            "name": "fert temp",
+            "value": 1.53
+        },
+        {
+            "name": "temp Jul",
+            "value": 1.43
+        },
+        {
+            "name": "ndvi Jul anomaly",
+            "value": 1.37
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 1.34
+        }
+    ],
+    "2022": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 62.77
+        },
+        {
+            "name": "ndvi May",
+            "value": 4.44
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 4.17
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 3.3
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 2.61
+        },
+        {
+            "name": "ndvi Apr",
+            "value": 2.57
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 2.55
+        },
+        {
+            "name": "temp Jun",
+            "value": 1.54
+        },
+        {
+            "name": "precip May",
+            "value": 1.36
+        },
+        {
+            "name": "ndvi growth Apr Jul",
+            "value": 1.09
+        }
+    ],
+    "2023": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 63.29
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 4.61
+        },
+        {
+            "name": "ndvi May",
+            "value": 3.9
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 3.84
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 3.5
+        },
+        {
+            "name": "temp Jul",
+            "value": 2.34
+        },
+        {
+            "name": "ndvi Apr",
+            "value": 2.21
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 1.39
+        },
+        {
+            "name": "temp Jun",
+            "value": 1.37
+        },
+        {
+            "name": "Жел жылдамдығы",
+            "value": 1.14
+        }
+    ],
+    "2024": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 66.98
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 4.16
+        },
+        {
+            "name": "ndvi May",
+            "value": 3.85
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 3.65
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 3.09
+        },
+        {
+            "name": "temp May",
+            "value": 1.69
+        },
+        {
+            "name": "Топырақтағы саз мөлшері",
+            "value": 1.04
+        },
+        {
+            "name": "temp Jun",
+            "value": 0.93
+        },
+        {
+            "name": "wind Aug",
+            "value": 0.89
+        },
+        {
+            "name": "Жел жылдамдығы",
+            "value": 0.83
+        }
+    ],
+    "2025": [
+        {
+            "name": "NDVI маусымдық индексі",
+            "value": 64.28
+        },
+        {
+            "name": "ndvi Aug",
+            "value": 5.94
+        },
+        {
+            "name": "ndvi Jun",
+            "value": 3.87
+        },
+        {
+            "name": "ndvi Jul",
+            "value": 3.58
+        },
+        {
+            "name": "ndvi May",
+            "value": 2.59
+        },
+        {
+            "name": "Құрғақшылық индексі early",
+            "value": 1.97
+        },
+        {
+            "name": "ndvi Jul anomaly",
+            "value": 1.85
+        },
+        {
+            "name": "temp Jul",
+            "value": 1.13
+        },
+        {
+            "name": "Ерте маусым жауын-шашыны",
+            "value": 1.08
+        },
+        {
+            "name": "precip May",
+            "value": 1.07
+        }
+    ]
+}

@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Аналитика — AgroClimate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, sans-serif;
+            background: #f4f7ef;
+            color: #1f2933;
+        }
+
+        header {
+            min-height: 72px;
+            background: linear-gradient(90deg, #ffffff, #edf6e4);
+            display: grid;
+            grid-template-columns: 220px 1fr 180px;
+            align-items: center;
+            gap: 18px;
+            padding: 12px 24px;
+            border-bottom: 1px solid #d9e6c8;
+            box-shadow: 0 4px 18px rgba(31, 41, 51, 0.08);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: #2f6f2d;
+            line-height: 1.15;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1f2933;
+            font-weight: 700;
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #e4efd8;
+            color: #2f6f2d;
+        }
+
+        .lang-select {
+            width: 100%;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid #d9e6c8;
+            padding: 0 12px;
+            font-weight: 700;
+            background: white;
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 24px;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #ffffff, #edf6e4);
+            border: 1px solid #d9e6c8;
+            border-radius: 26px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 22px rgba(31, 41, 51, 0.06);
+        }
+
+        .intro h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #1f2933;
+        }
+
+        .intro p {
+            color: #6b7280;
+            line-height: 1.7;
+            max-width: 1100px;
+        }
+
+        .filters {
+            background: white;
+            border: 1px solid #d9e6c8;
+            border-radius: 24px;
+            padding: 18px;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 11px;
+            color: #4f8f3a;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        select {
+            height: 48px;
+            padding: 0 14px;
+            border-radius: 14px;
+            border: 1px solid #d9e6c8;
+            font-size: 15px;
+            font-weight: 700;
+            background: white;
+            width: 100%;
+            outline: none;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 18px;
+            border: 1px solid #d9e6c8;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            font-size: 11px;
+            color: #6b7280;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #2f6f2d;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .insight-box {
+            background: white;
+            border: 1px solid #d9e6c8;
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .insight-box h3 {
+            color: #2f6f2d;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .rank-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #edf0e8;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .rank-row:last-child {
+            border-bottom: none;
+        }
+
+        .rank-row b {
+            color: #1f2933;
+            text-align: right;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .chart-card {
+            background: white;
+            border: 1px solid #d9e6c8;
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            min-height: 380px;
+        }
+
+        .chart-card.large {
+            grid-column: span 2;
+            min-height: 430px;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .chart-desc {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        canvas {
+            max-height: 320px;
+        }
+
+        .large canvas {
+            max-height: 360px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .summary-box {
+            background: white;
+            border: 1px solid #d9e6c8;
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .summary-box h3 {
+            color: #2f6f2d;
+            margin-bottom: 12px;
+        }
+
+        .summary-box ul {
+            padding-left: 20px;
+            color: #6b7280;
+            line-height: 1.8;
+        }
+
+        @media(max-width:1200px) {
+            header {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .lang-select {
+                max-width: 260px;
+                margin: 0 auto;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filters {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .insight-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-card.large {
+                grid-column: span 1;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:700px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 16px;
+            }
+        }
+
+        html {
+            font-size: 18px;
+        }
+
+        body {
+            zoom: 1.15;
+        }
+
+        /* NAVBAR */
+        nav a {
+            font-size: 17px !important;
+            padding: 14px 18px !important;
+        }
+
+        /* ЛОГО */
+        .logo {
+            font-size: 34px !important;
+        }
+
+        .subtitle {
+            font-size: 18px !important;
+        }
+
+        /* ГЛАВНЫЙ TITLE */
+        .hero-title,
+        h1 {
+            font-size: 64px !important;
+            line-height: 1.15 !important;
+        }
+
+        /* ОПИСАНИЕ */
+        .hero-description,
+        p {
+            font-size: 20px !important;
+            line-height: 1.8 !important;
+        }
+
+        /* BUTTON */
+        button,
+        .btn,
+        .hero-buttons a {
+            font-size: 18px !important;
+            padding: 16px 28px !important;
+            border-radius: 16px !important;
+        }
+
+        /* CARDS */
+        .card,
+        .feature-card,
+        .metric-card {
+            padding: 28px !important;
+            border-radius: 24px !important;
+        }
+
+        /* CARD TITLE */
+        .card h3,
+        .feature-card h3 {
+            font-size: 28px !important;
+        }
+
+        /* CARD TEXT */
+        .card p,
+        .feature-card p {
+            font-size: 18px !important;
+        }
+
+        /* METRICS */
+        .metric-value {
+            font-size: 48px !important;
+        }
+
+        .metric-label {
+            font-size: 16px !important;
+        }
+
+        /* SELECT */
+        select {
+            font-size: 18px !important;
+            height: 52px !important;
+            padding: 0 18px !important;
+        }
+
+        /* SECTION TITLE */
+        .section-title,
+        h2 {
+            font-size: 46px !important;
+        }
+
+        /* STEP CARDS */
+        .step-card {
+            padding: 24px !important;
+        }
+
+        .step-card h4 {
+            font-size: 24px !important;
+        }
+
+        .step-card p {
+            font-size: 17px !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <div class="logo" data-i18n="analyticsLogo">📊 Аналитика панелі</div>
+            <div class="subtitle" data-i18n="analyticsSubtitle">
+                Аймақ, жыл және ай бойынша өнімділік пен климат көрсеткіштерін талдау
+            </div>
+        </div>
+
+        <nav>
+            <a href="/" data-i18n="home">Басты бет</a>
+            <a href="/climate/" data-i18n="climate">Құрғақшылық картасы</a>
+            <a href="/yield-map/" data-i18n="yield">Өнім болжамы</a>
+            <a href="/farmer/" data-i18n="farmer">Фермер есебі</a>
+            <a href="/analytics/" class="active" data-i18n="analytics">Графиктер</a>
+        </nav>
+
+        <select id="language-select" class="lang-select">
+            <option value="kk">Қазақша</option>
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+        </select>
+    </header>
+
+    <div class="container">
+
+        <div class="intro">
+            <h1 data-i18n="analyticsTitle">Агроаналитика және аудандық рейтинг</h1>
+            <p data-i18n="analyticsIntro">
+                Бұл бет стартап форматындағы аналитикалық панель ретінде жасалған. Регион таңдағанда барлық негізгі
+                графиктер сол регионның аудандары бойынша қайта құрылады. Жыл, ай және көрсеткіш бойынша фильтрлеу
+                арқылы өнімділік, NDVI, SPI, температура және жауын-шашын динамикасын көруге болады.
+            </p>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label data-i18n="yearFilter">Жыл</label>
+                <select id="year-select"></select>
+            </div>
+
+            <div class="filter-group">
+                <label data-i18n="regionFilter">Облыс</label>
+                <select id="region-select"></select>
+            </div>
+
+            <div class="filter-group">
+                <label data-i18n="monthFilter">Ай</label>
+                <select id="month-select">
+                    <option value="season" data-i18n="seasonOption">Маусым толық</option>
+                    <option value="Apr" data-i18n="april">Сәуір</option>
+                    <option value="May" data-i18n="may">Мамыр</option>
+                    <option value="Jun" data-i18n="june">Маусым</option>
+                    <option value="Jul" data-i18n="july">Шілде</option>
+                    <option value="Aug" data-i18n="august">Тамыз</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label data-i18n="metricFilter">Көрсеткіш</label>
+                <select id="metric-select">
+                    <option value="yield" data-i18n="yieldMetric">Өнімділік</option>
+                    <option value="ndvi" data-i18n="ndviMetric">NDVI</option>
+                    <option value="spi" data-i18n="spiMetric">SPI</option>
+                    <option value="temp" data-i18n="tempMetric">Температура</option>
+                    <option value="precip" data-i18n="precipMetric">Жауын-шашын</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="card-title" data-i18n="avgYieldTitle">Орташа өнім</div>
+                <div class="card-value" id="avg-yield">-</div>
+                <div class="card-desc" data-i18n="avgYieldDesc">Таңдалған фильтр бойынша</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" data-i18n="maxYieldTitle">Максималды өнім</div>
+                <div class="card-value" id="max-yield">-</div>
+                <div class="card-desc" data-i18n="maxYieldDesc">Ең жоғары аудандық мән</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" data-i18n="minYieldTitle">Минималды өнім</div>
+                <div class="card-value" id="min-yield">-</div>
+                <div class="card-desc" data-i18n="minYieldDesc">Ең төмен аудандық мән</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" data-i18n="avgNdviTitle">Орташа NDVI</div>
+                <div class="card-value" id="avg-ndvi">-</div>
+                <div class="card-desc" data-i18n="avgNdviDesc">Өсімдік жағдайы</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" data-i18n="avgSpiTitle">Орташа SPI</div>
+                <div class="card-value" id="avg-spi">-</div>
+                <div class="card-desc" data-i18n="avgSpiDesc">Құрғақшылық индексі</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" data-i18n="districtCountTitle">Аудан саны</div>
+                <div class="card-value" id="district-count">-</div>
+                <div class="card-desc" data-i18n="districtCountDesc">Таңдалған регионда</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" data-i18n="recordCountTitle">Жазба саны</div>
+                <div class="card-value" id="record-count">-</div>
+                <div class="card-desc" data-i18n="recordCountDesc">Фильтрден кейін</div>
+            </div>
+        </div>
+
+        <div class="insight-grid">
+            <div class="insight-box">
+                <h3 data-i18n="topDistrictsTitle">ТОП аудандар</h3>
+                <div id="top-districts"></div>
+            </div>
+
+            <div class="insight-box">
+                <h3 data-i18n="lowDistrictsTitle">Төмен өнімді аудандар</h3>
+                <div id="low-districts"></div>
+            </div>
+
+            <div class="insight-box">
+                <h3 data-i18n="droughtRiskTitle">Құрғақшылық қаупі жоғары</h3>
+                <div id="drought-risk"></div>
+            </div>
+        </div>
+
+        <div class="chart-grid">
+
+            <div class="chart-card large">
+                <div class="chart-title" data-i18n="districtRatingTitle">Аудандар бойынша өнімділік рейтингі</div>
+                <div class="chart-desc" data-i18n="districtRatingDesc">Таңдалған регион ішіндегі барлық аудандар
+                    салыстырылады.</div>
+                <canvas id="districtChart"></canvas>
+            </div>
+
+            <div class="chart-card large">
+                <div class="chart-title" data-i18n="yieldDynamicsTitle">Жылдар бойынша өнімділік динамикасы</div>
+                <div class="chart-desc" data-i18n="yieldDynamicsDesc">Регион таңдалса, динамика тек сол регион бойынша
+                    есептеледі.</div>
+                <canvas id="yieldChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title" data-i18n="metricDistrictTitle">Таңдалған көрсеткіш бойынша аудан рейтингі
+                </div>
+                <div class="chart-desc" data-i18n="metricDistrictDesc">Көрсеткіш фильтріне қарай аудандық график
+                    өзгереді.</div>
+                <canvas id="metricDistrictChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title" data-i18n="monthlyTitle">Айлар бойынша климат</div>
+                <div class="chart-desc" data-i18n="monthlyDesc">Сәуір–тамыз аралығындағы температура, жауын-шашын және
+                    NDVI.</div>
+                <canvas id="monthlyChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title" data-i18n="regionYieldTitle">Облыстар бойынша өнімділік</div>
+                <div class="chart-desc" data-i18n="regionYieldDesc">Барлық облыстардың орташа өнімділігін салыстыру.
+                </div>
+                <canvas id="regionChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title" data-i18n="compareTitle">Нақты өнім мен болжам</div>
+                <div class="chart-desc" data-i18n="compareDesc">Модель болжаған мәндер нақты мәндерге қаншалықты жақын
+                    екенін көрсетеді.</div>
+                <canvas id="compareChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title" data-i18n="districtNdviTitle">Аудандар бойынша NDVI</div>
+                <div class="chart-desc" data-i18n="districtNdviDesc">Өсімдіктің жасылдық деңгейі жоғары аудандар.</div>
+                <canvas id="districtNdviChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title" data-i18n="districtSpiTitle">Аудандар бойынша SPI</div>
+                <div class="chart-desc" data-i18n="districtSpiDesc">SPI төмен аудандарда құрғақшылық қаупі жоғары болуы
+                    мүмкін.</div>
+                <canvas id="districtSpiChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title" data-i18n="ndviDynamicsTitle">NDVI динамикасы</div>
+                <div class="chart-desc" data-i18n="ndviDynamicsDesc">Жылдар бойынша өсімдіктің даму деңгейі.</div>
+                <canvas id="ndviChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title" data-i18n="spiDynamicsTitle">SPI динамикасы</div>
+                <div class="chart-desc" data-i18n="spiDynamicsDesc">Жылдар бойынша құрғақшылық индексінің өзгерісі.
+                </div>
+                <canvas id="spiChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title" data-i18n="errorTitle">Модель айырмашылығы</div>
+                <div class="chart-desc" data-i18n="errorDesc">Оң мән — модель жоғары болжаған, теріс мән — төмен
+                    болжаған.</div>
+                <canvas id="errorChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title" data-i18n="factorTitle">Өнімге әсер еткен факторлар</div>
+                <div class="chart-desc" data-i18n="factorDesc">Таңдалған деректер бойынша негізгі факторлар.</div>
+                <canvas id="factorChart"></canvas>
+            </div>
+
+        </div>
+
+        <div class="summary-grid">
+            <div class="summary-box">
+                <h3 data-i18n="startupTitle">Стартап логикасы</h3>
+                <ul>
+                    <li data-i18n="startup1">Фермер немесе аналитик регион таңдап, барлық аудандарды бірден салыстыра
+                        алады.</li>
+                    <li data-i18n="startup2">NDVI және SPI арқылы агроклиматтық тәуекел ерте бағаланады.</li>
+                    <li data-i18n="startup3">Өнімділік рейтингі қай жерде өнім жоғары немесе төмен екенін көрсетеді.
+                    </li>
+                    <li data-i18n="startup4">Модель қатесі болжам сапасын түсіндіруге көмектеседі.</li>
+                </ul>
+            </div>
+
+            <div class="summary-box">
+                <h3 data-i18n="decisionTitle">Шешім қабылдау үшін</h3>
+                <ul>
+                    <li data-i18n="decision1">Төмен өнімді аудандарда тәуекел картасын қарау керек.</li>
+                    <li data-i18n="decision2">SPI төмен болса, құрғақшылық қаупі жоғары.</li>
+                    <li data-i18n="decision3">NDVI төмен болса, өсімдіктің дамуы әлсіз болуы мүмкін.</li>
+                    <li data-i18n="decision4">Жауын-шашын мен температураны ай бойынша салыстыру керек.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let charts = {};
+
+        const analyticsTranslations = {
+            kk: {
+                analyticsLogo: "📊 Аналитика панелі",
+                analyticsSubtitle: "Аймақ, жыл және ай бойынша өнімділік пен климат көрсеткіштерін талдау",
+                analyticsTitle: "Агроаналитика және аудандық рейтинг",
+                analyticsIntro: "Бұл бет аналитикалық панель ретінде жасалған. Регион таңдағанда барлық негізгі графиктер сол регионның аудандары бойынша қайта құрылады. Жыл, ай және көрсеткіш бойынша фильтрлеу арқылы өнімділік, NDVI, SPI, температура және жауын-шашын динамикасын көруге болады.",
+
+                yearFilter: "Жыл",
+                regionFilter: "Облыс",
+                monthFilter: "Ай",
+                metricFilter: "Көрсеткіш",
+
+                seasonOption: "Маусым толық",
+                april: "Сәуір",
+                may: "Мамыр",
+                june: "Маусым",
+                july: "Шілде",
+                august: "Тамыз",
+
+                yieldMetric: "Өнімділік",
+                ndviMetric: "NDVI",
+                spiMetric: "SPI",
+                tempMetric: "Температура",
+                precipMetric: "Жауын-шашын",
+
+                avgYieldTitle: "Орташа өнім",
+                maxYieldTitle: "Максималды өнім",
+                minYieldTitle: "Минималды өнім",
+                avgNdviTitle: "Орташа NDVI",
+                avgSpiTitle: "Орташа SPI",
+                districtCountTitle: "Аудан саны",
+                recordCountTitle: "Жазба саны",
+
+                avgYieldDesc: "Таңдалған фильтр бойынша",
+                maxYieldDesc: "Ең жоғары аудандық мән",
+                minYieldDesc: "Ең төмен аудандық мән",
+                avgNdviDesc: "Өсімдік жағдайы",
+                avgSpiDesc: "Құрғақшылық индексі",
+                districtCountDesc: "Таңдалған регионда",
+                recordCountDesc: "Фильтрден кейін",
+
+                topDistrictsTitle: "ТОП аудандар",
+                lowDistrictsTitle: "Төмен өнімді аудандар",
+                droughtRiskTitle: "Құрғақшылық қаупі жоғары",
+
+                districtRatingTitle: "Аудандар бойынша өнімділік рейтингі",
+                districtRatingDesc: "Таңдалған регион ішіндегі барлық аудандар салыстырылады.",
+                yieldDynamicsTitle: "Жылдар бойынша өнімділік динамикасы",
+                yieldDynamicsDesc: "Регион таңдалса, динамика тек сол регион бойынша есептеледі.",
+                metricDistrictTitle: "Таңдалған көрсеткіш бойынша аудан рейтингі",
+                metricDistrictDesc: "Көрсеткіш фильтріне қарай аудандық график өзгереді.",
+                monthlyTitle: "Айлар бойынша климат",
+                monthlyDesc: "Сәуір–тамыз аралығындағы температура, жауын-шашын және NDVI.",
+                regionYieldTitle: "Облыстар бойынша өнімділік",
+                regionYieldDesc: "Барлық облыстардың орташа өнімділігін салыстыру.",
+                compareTitle: "Нақты өнім мен болжам",
+                compareDesc: "Модель болжаған мәндер нақты мәндерге қаншалықты жақын екенін көрсетеді.",
+                districtNdviTitle: "Аудандар бойынша NDVI",
+                districtNdviDesc: "Өсімдіктің жасылдық деңгейі жоғары аудандар.",
+                districtSpiTitle: "Аудандар бойынша SPI",
+                districtSpiDesc: "SPI төмен аудандарда құрғақшылық қаупі жоғары болуы мүмкін.",
+                ndviDynamicsTitle: "NDVI динамикасы",
+                ndviDynamicsDesc: "Жылдар бойынша өсімдіктің даму деңгейі.",
+                spiDynamicsTitle: "SPI динамикасы",
+                spiDynamicsDesc: "Жылдар бойынша құрғақшылық индексінің өзгерісі.",
+                errorTitle: "Модель айырмашылығы",
+                errorDesc: "Оң мән — модель жоғары болжаған, теріс мән — төмен болжаған.",
+                factorTitle: "Өнімге әсер еткен факторлар",
+                factorDesc: "Таңдалған деректер бойынша негізгі факторлар.",
+
+                startupTitle: "Стартап логикасы",
+                startup1: "Фермер немесе аналитик регион таңдап, барлық аудандарды бірден салыстыра алады.",
+                startup2: "NDVI және SPI арқылы агроклиматтық тәуекел ерте бағаланады.",
+                startup3: "Өнімділік рейтингі қай жерде өнім жоғары немесе төмен екенін көрсетеді.",
+                startup4: "Модель қатесі болжам сапасын түсіндіруге көмектеседі.",
+                decisionTitle: "Шешім қабылдау үшін",
+                decision1: "Төмен өнімді аудандарда тәуекел картасын қарау керек.",
+                decision2: "SPI төмен болса, құрғақшылық қаупі жоғары.",
+                decision3: "NDVI төмен болса, өсімдіктің дамуы әлсіз болуы мүмкін.",
+                decision4: "Жауын-шашын мен температураны ай бойынша салыстыру керек.",
+
+                allYears: "Барлық жыл",
+                allRegions: "Барлық облыс",
+                yieldUnit: " ц/га",
+                yieldLabel: "Өнімділік, ц/га",
+                avgYieldLabel: "Орташа өнімділік",
+                actual: "Нақты",
+                predicted: "Болжам",
+                difference: "Айырмашылық",
+                temp: "Температура",
+                precip: "Жауын-шашын",
+                noData: "Дерек жоқ"
+            },
+
+            ru: {
+                analyticsLogo: "📊 Панель аналитики",
+                analyticsSubtitle: "Анализ урожайности и климата по региону, году и месяцу",
+                analyticsTitle: "Агроаналитика и районный рейтинг",
+                analyticsIntro: "Эта страница сделана как аналитическая панель стартапа. При выборе региона все основные графики перестраиваются по районам выбранного региона. Фильтры по году, месяцу и показателю помогают анализировать урожайность, NDVI, SPI, температуру и осадки.",
+
+                yearFilter: "Год",
+                regionFilter: "Область",
+                monthFilter: "Месяц",
+                metricFilter: "Показатель",
+
+                seasonOption: "Весь сезон",
+                april: "Апрель",
+                may: "Май",
+                june: "Июнь",
+                july: "Июль",
+                august: "Август",
+
+                yieldMetric: "Урожайность",
+                ndviMetric: "NDVI",
+                spiMetric: "SPI",
+                tempMetric: "Температура",
+                precipMetric: "Осадки",
+
+                avgYieldTitle: "Средняя урожайность",
+                maxYieldTitle: "Максимальная урожайность",
+                minYieldTitle: "Минимальная урожайность",
+                avgNdviTitle: "Средний NDVI",
+                avgSpiTitle: "Средний SPI",
+                districtCountTitle: "Количество районов",
+                recordCountTitle: "Количество записей",
+
+                avgYieldDesc: "По выбранному фильтру",
+                maxYieldDesc: "Самое высокое районное значение",
+                minYieldDesc: "Самое низкое районное значение",
+                avgNdviDesc: "Состояние растительности",
+                avgSpiDesc: "Индекс засухи",
+                districtCountDesc: "В выбранном регионе",
+                recordCountDesc: "После фильтрации",
+
+                topDistrictsTitle: "ТОП районов",
+                lowDistrictsTitle: "Районы с низкой урожайностью",
+                droughtRiskTitle: "Высокий риск засухи",
+
+                districtRatingTitle: "Рейтинг районов по урожайности",
+                districtRatingDesc: "Сравниваются все районы выбранного региона.",
+                yieldDynamicsTitle: "Динамика урожайности по годам",
+                yieldDynamicsDesc: "Если выбран регион, динамика считается только по нему.",
+                metricDistrictTitle: "Рейтинг районов по выбранному показателю",
+                metricDistrictDesc: "График меняется в зависимости от выбранного показателя.",
+                monthlyTitle: "Климат по месяцам",
+                monthlyDesc: "Температура, осадки и NDVI за апрель–август.",
+                regionYieldTitle: "Урожайность по областям",
+                regionYieldDesc: "Сравнение средней урожайности всех областей.",
+                compareTitle: "Факт и прогноз",
+                compareDesc: "Показывает, насколько прогноз модели близок к фактическим значениям.",
+                districtNdviTitle: "NDVI по районам",
+                districtNdviDesc: "Районы с высоким уровнем зелёности растений.",
+                districtSpiTitle: "SPI по районам",
+                districtSpiDesc: "В районах с низким SPI риск засухи может быть выше.",
+                ndviDynamicsTitle: "Динамика NDVI",
+                ndviDynamicsDesc: "Уровень развития растений по годам.",
+                spiDynamicsTitle: "Динамика SPI",
+                spiDynamicsDesc: "Изменение индекса засухи по годам.",
+                errorTitle: "Ошибка модели",
+                errorDesc: "Положительное значение — модель завысила прогноз, отрицательное — занизила.",
+                factorTitle: "Факторы, повлиявшие на урожайность",
+                factorDesc: "Основные факторы по выбранным данным.",
+
+                startupTitle: "Логика стартапа",
+                startup1: "Фермер или аналитик может выбрать регион и сравнить все районы.",
+                startup2: "NDVI и SPI помогают заранее оценить агроклиматический риск.",
+                startup3: "Рейтинг урожайности показывает сильные и слабые районы.",
+                startup4: "Ошибка модели помогает объяснить качество прогноза.",
+                decisionTitle: "Для принятия решений",
+                decision1: "В районах с низкой урожайностью нужно смотреть карту риска.",
+                decision2: "Низкий SPI означает повышенный риск засухи.",
+                decision3: "Низкий NDVI может означать слабое развитие растений.",
+                decision4: "Осадки и температуру нужно сравнивать по месяцам.",
+
+                allYears: "Все годы",
+                allRegions: "Все области",
+                yieldUnit: " ц/га",
+                yieldLabel: "Урожайность, ц/га",
+                avgYieldLabel: "Средняя урожайность",
+                actual: "Факт",
+                predicted: "Прогноз",
+                difference: "Разница",
+                temp: "Температура",
+                precip: "Осадки",
+                noData: "Нет данных"
+            },
+
+            en: {
+                analyticsLogo: "📊 Analytics panel",
+                analyticsSubtitle: "Yield and climate analysis by region, year and month",
+                analyticsTitle: "Agroanalytics and district ranking",
+                analyticsIntro: "This page is designed as a startup-style analytics dashboard. When a region is selected, all key charts are rebuilt by districts of that region. Filters by year, month and metric help analyze yield, NDVI, SPI, temperature and precipitation.",
+
+                yearFilter: "Year",
+                regionFilter: "Region",
+                monthFilter: "Month",
+                metricFilter: "Metric",
+
+                seasonOption: "Full season",
+                april: "April",
+                may: "May",
+                june: "June",
+                july: "July",
+                august: "August",
+
+                yieldMetric: "Yield",
+                ndviMetric: "NDVI",
+                spiMetric: "SPI",
+                tempMetric: "Temperature",
+                precipMetric: "Precipitation",
+
+                avgYieldTitle: "Average yield",
+                maxYieldTitle: "Maximum yield",
+                minYieldTitle: "Minimum yield",
+                avgNdviTitle: "Average NDVI",
+                avgSpiTitle: "Average SPI",
+                districtCountTitle: "District count",
+                recordCountTitle: "Record count",
+
+                avgYieldDesc: "For selected filter",
+                maxYieldDesc: "Highest district value",
+                minYieldDesc: "Lowest district value",
+                avgNdviDesc: "Vegetation condition",
+                avgSpiDesc: "Drought index",
+                districtCountDesc: "In selected region",
+                recordCountDesc: "After filtering",
+
+                topDistrictsTitle: "Top districts",
+                lowDistrictsTitle: "Low-yield districts",
+                droughtRiskTitle: "High drought risk",
+
+                districtRatingTitle: "District yield ranking",
+                districtRatingDesc: "All districts in the selected region are compared.",
+                yieldDynamicsTitle: "Yield dynamics by year",
+                yieldDynamicsDesc: "If a region is selected, dynamics are calculated only for that region.",
+                metricDistrictTitle: "District ranking by selected metric",
+                metricDistrictDesc: "The district chart changes based on the selected metric.",
+                monthlyTitle: "Monthly climate",
+                monthlyDesc: "Temperature, precipitation and NDVI from April to August.",
+                regionYieldTitle: "Yield by region",
+                regionYieldDesc: "Comparison of average yield across all regions.",
+                compareTitle: "Actual vs predicted",
+                compareDesc: "Shows how close model predictions are to actual values.",
+                districtNdviTitle: "NDVI by district",
+                districtNdviDesc: "Districts with high vegetation greenness.",
+                districtSpiTitle: "SPI by district",
+                districtSpiDesc: "Low SPI may indicate higher drought risk.",
+                ndviDynamicsTitle: "NDVI dynamics",
+                ndviDynamicsDesc: "Vegetation development level over years.",
+                spiDynamicsTitle: "SPI dynamics",
+                spiDynamicsDesc: "Drought index changes over years.",
+                errorTitle: "Model error",
+                errorDesc: "Positive value means overprediction, negative means underprediction.",
+                factorTitle: "Yield impact factors",
+                factorDesc: "Main factors for selected data.",
+
+                startupTitle: "Startup logic",
+                startup1: "A farmer or analyst can select a region and compare all districts at once.",
+                startup2: "NDVI and SPI help assess agroclimatic risk early.",
+                startup3: "Yield ranking shows strong and weak districts.",
+                startup4: "Model error helps explain forecast quality.",
+                decisionTitle: "For decision-making",
+                decision1: "Low-yield districts should be checked on the risk map.",
+                decision2: "Low SPI means higher drought risk.",
+                decision3: "Low NDVI may indicate weak vegetation development.",
+                decision4: "Precipitation and temperature should be compared by month.",
+
+                allYears: "All years",
+                allRegions: "All regions",
+                yieldUnit: " c/ha",
+                yieldLabel: "Yield, c/ha",
+                avgYieldLabel: "Average yield",
+                actual: "Actual",
+                predicted: "Predicted",
+                difference: "Difference",
+                temp: "Temperature",
+                precip: "Precipitation",
+                noData: "No data"
+            }
+        };
+
+        function getCurrentLang() {
+            return localStorage.getItem("language") || localStorage.getItem("lang") || "kk";
+        }
+
+        function at(key) {
+            const lang = getCurrentLang();
+            return analyticsTranslations[lang]?.[key] || analyticsTranslations.kk[key] || key;
+        }
+
+        function applyAnalyticsTranslations() {
+            const lang = getCurrentLang();
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (analyticsTranslations[lang] && analyticsTranslations[lang][key]) {
+                    el.innerHTML = analyticsTranslations[lang][key];
+                }
+            });
+        }
+
+        function destroyCharts() {
+            Object.values(charts).forEach(chart => {
+                if (chart) chart.destroy();
+            });
+            charts = {};
+        }
+
+        function safeMetric(value, suffix = "") {
+            if (value === null || value === undefined || Number.isNaN(Number(value))) {
+                return "-";
+            }
+            return value + suffix;
+        }
+
+        function chartOptions(extra = {}) {
+            return {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: extra.legend ?? true
+                    }
+                },
+                scales: extra.scales || {},
+                indexAxis: extra.indexAxis || "x"
+            };
+        }
+
+        function fillYearSelect(data) {
+            const yearSelect = document.getElementById("year-select");
+            const currentValue = yearSelect.value || "2025";
+
+            yearSelect.innerHTML = "";
+
+            const allOption = document.createElement("option");
+            allOption.value = "all";
+            allOption.textContent = at("allYears");
+            yearSelect.appendChild(allOption);
+
+            data.years.forEach(y => {
+                const option = document.createElement("option");
+                option.value = String(y);
+                option.textContent = String(y);
+                yearSelect.appendChild(option);
+            });
+
+            yearSelect.value = currentValue;
+            if (!yearSelect.value) yearSelect.value = "2025";
+        }
+
+        function fillRegionSelect(data) {
+            const regionSelect = document.getElementById("region-select");
+            const currentValue = regionSelect.value || "all";
+
+            regionSelect.innerHTML = "";
+
+            const allOption = document.createElement("option");
+            allOption.value = "all";
+            allOption.textContent = at("allRegions");
+            regionSelect.appendChild(allOption);
+
+            data.regions.forEach(r => {
+                const option = document.createElement("option");
+                option.value = r.value;
+                option.textContent = r.label;
+                regionSelect.appendChild(option);
+            });
+
+            regionSelect.value = currentValue;
+            if (!regionSelect.value) regionSelect.value = "all";
+        }
+
+        function renderRankList(id, rows, valueKey, suffix = "") {
+            const box = document.getElementById(id);
+
+            if (!rows || rows.length === 0) {
+                box.innerHTML = `<div class="rank-row">${at("noData")}</div>`;
+                return;
+            }
+
+            box.innerHTML = rows.map((r, idx) => `
+            <div class="rank-row">
+                <span>${idx + 1}. ${r.district_display || r.district}</span>
+                <b>${safeMetric(r[valueKey], suffix)}</b>
+            </div>
+        `).join("");
+        }
+
+        function getMetricConfig(data) {
+            const metric = document.getElementById("metric-select").value;
+            const month = document.getElementById("month-select").value;
+
+            if (month !== "season" && data.monthly_district && data.monthly_district.length > 0) {
+                if (metric === "temp") {
+                    return {
+                        rows: data.monthly_district.filter(x => x.temp !== null),
+                        label: at("temp"),
+                        key: "temp",
+                        suffix: " °C"
+                    };
+                }
+
+                if (metric === "precip") {
+                    return {
+                        rows: data.monthly_district.filter(x => x.precip !== null),
+                        label: at("precip"),
+                        key: "precip",
+                        suffix: " мм"
+                    };
+                }
+
+                if (metric === "ndvi") {
+                    return {
+                        rows: data.monthly_district.filter(x => x.ndvi !== null),
+                        label: "NDVI",
+                        key: "ndvi",
+                        suffix: ""
+                    };
+                }
+            }
+
+            if (metric === "ndvi") {
+                return {
+                    rows: data.district_ndvi,
+                    label: "NDVI",
+                    key: "ndvi_season_mean",
+                    suffix: ""
+                };
+            }
+
+            if (metric === "spi") {
+                return {
+                    rows: data.district_spi,
+                    label: "SPI",
+                    key: "SPI_season",
+                    suffix: ""
+                };
+            }
+
+            return {
+                rows: data.district_avg,
+                label: at("yieldLabel"),
+                key: "yield_district",
+                suffix: at("yieldUnit")
+            };
+        }
+
+        async function loadAnalytics() {
+            const lang = getCurrentLang();
+            const year = document.getElementById("year-select").value || "2025";
+            const region = document.getElementById("region-select").value || "all";
+            const month = document.getElementById("month-select").value || "season";
+
+            const response = await fetch(
+                `/api/analytics/?year=${year}&region=${encodeURIComponent(region)}&month=${month}&lang=${lang}`
+            );
+
+            const data = await response.json();
+
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+
+            fillYearSelect(data);
+            fillRegionSelect(data);
+
+            document.getElementById("avg-yield").innerText = safeMetric(data.metrics.avg_yield, at("yieldUnit"));
+            document.getElementById("max-yield").innerText = safeMetric(data.metrics.max_yield, at("yieldUnit"));
+            document.getElementById("min-yield").innerText = safeMetric(data.metrics.min_yield, at("yieldUnit"));
+            document.getElementById("avg-ndvi").innerText = safeMetric(data.metrics.avg_ndvi);
+            document.getElementById("avg-spi").innerText = safeMetric(data.metrics.avg_spi);
+            document.getElementById("district-count").innerText = safeMetric(data.metrics.district_count);
+            document.getElementById("record-count").innerText = safeMetric(data.metrics.record_count);
+
+            renderRankList("top-districts", data.top_districts, "yield_district", at("yieldUnit"));
+            renderRankList("low-districts", data.low_districts, "yield_district", at("yieldUnit"));
+            renderRankList("drought-risk", data.drought_risk, "SPI_season", "");
+
+            destroyCharts();
+
+            charts.districtChart = new Chart(document.getElementById("districtChart"), {
+                type: "bar",
+                data: {
+                    labels: data.district_avg.map(i => i.district_display || i.district),
+                    datasets: [{
+                        label: at("yieldLabel"),
+                        data: data.district_avg.map(i => i.yield_district)
+                    }]
+                },
+                options: chartOptions({
+                    indexAxis: "y",
+                    legend: false
+                })
+            });
+
+            charts.yieldChart = new Chart(document.getElementById("yieldChart"), {
+                type: "line",
+                data: {
+                    labels: data.yearly.map(i => i.year),
+                    datasets: [{
+                        label: at("yieldLabel"),
+                        data: data.yearly.map(i => i.yield_district),
+                        tension: 0.35
+                    }]
+                }
+            });
+
+            const metricConfig = getMetricConfig(data);
+
+            charts.metricDistrictChart = new Chart(document.getElementById("metricDistrictChart"), {
+                type: "bar",
+                data: {
+                    labels: metricConfig.rows.map(i => i.district_display || i.district),
+                    datasets: [{
+                        label: metricConfig.label,
+                        data: metricConfig.rows.map(i => i[metricConfig.key])
+                    }]
+                },
+                options: chartOptions({
+                    indexAxis: "y",
+                    legend: false
+                })
+            });
+
+            charts.monthlyChart = new Chart(document.getElementById("monthlyChart"), {
+                type: "line",
+                data: {
+                    labels: data.monthly.map(i => i.month_label),
+                    datasets: [
+                        {
+                            label: at("temp"),
+                            data: data.monthly.map(i => i.temp),
+                            tension: 0.35
+                        },
+                        {
+                            label: at("precip"),
+                            data: data.monthly.map(i => i.precip),
+                            tension: 0.35
+                        },
+                        {
+                            label: "NDVI",
+                            data: data.monthly.map(i => i.ndvi),
+                            tension: 0.35
+                        }
+                    ]
+                }
+            });
+
+            charts.regionChart = new Chart(document.getElementById("regionChart"), {
+                type: "bar",
+                data: {
+                    labels: data.region_avg.map(i => i.region_display || i.region_name),
+                    datasets: [{
+                        label: at("avgYieldLabel"),
+                        data: data.region_avg.map(i => i.yield_district)
+                    }]
+                },
+                options: chartOptions({
+                    legend: false
+                })
+            });
+
+            charts.compareChart = new Chart(document.getElementById("compareChart"), {
+                type: "line",
+                data: {
+                    labels: data.compare.map((i, idx) => i.district_display || i.region_display || idx + 1),
+                    datasets: [
+                        {
+                            label: at("actual"),
+                            data: data.compare.map(i => i.actual),
+                            tension: 0.35
+                        },
+                        {
+                            label: at("predicted"),
+                            data: data.compare.map(i => i.predicted),
+                            tension: 0.35
+                        }
+                    ]
+                }
+            });
+
+            charts.districtNdviChart = new Chart(document.getElementById("districtNdviChart"), {
+                type: "bar",
+                data: {
+                    labels: data.district_ndvi.map(i => i.district_display || i.district),
+                    datasets: [{
+                        label: "NDVI",
+                        data: data.district_ndvi.map(i => i.ndvi_season_mean)
+                    }]
+                },
+                options: chartOptions({
+                    indexAxis: "y",
+                    legend: false
+                })
+            });
+
+            charts.districtSpiChart = new Chart(document.getElementById("districtSpiChart"), {
+                type: "bar",
+                data: {
+                    labels: data.district_spi.map(i => i.district_display || i.district),
+                    datasets: [{
+                        label: "SPI",
+                        data: data.district_spi.map(i => i.SPI_season)
+                    }]
+                },
+                options: chartOptions({
+                    indexAxis: "y",
+                    legend: false
+                })
+            });
+
+            charts.ndviChart = new Chart(document.getElementById("ndviChart"), {
+                type: "line",
+                data: {
+                    labels: data.yearly.map(i => i.year),
+                    datasets: [{
+                        label: "NDVI",
+                        data: data.yearly.map(i => i.ndvi_season_mean),
+                        tension: 0.35
+                    }]
+                }
+            });
+
+            charts.spiChart = new Chart(document.getElementById("spiChart"), {
+                type: "line",
+                data: {
+                    labels: data.yearly.map(i => i.year),
+                    datasets: [{
+                        label: "SPI",
+                        data: data.yearly.map(i => i.SPI_season),
+                        tension: 0.35
+                    }]
+                }
+            });
+
+            charts.errorChart = new Chart(document.getElementById("errorChart"), {
+                type: "bar",
+                data: {
+                    labels: data.errors.map((i, idx) => i.district_display || i.region_display || idx + 1),
+                    datasets: [{
+                        label: at("difference"),
+                        data: data.errors.map(i => i.error)
+                    }]
+                }
+            });
+
+            charts.factorChart = new Chart(document.getElementById("factorChart"), {
+                type: "bar",
+                data: {
+                    labels: data.factors.map(i => i.name),
+                    datasets: [{
+                        label: "%",
+                        data: data.factors.map(i => i.value)
+                    }]
+                },
+                options: chartOptions({
+                    indexAxis: "y"
+                })
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const langSelect = document.getElementById("language-select");
+            const savedLang = getCurrentLang();
+
+            langSelect.value = savedLang;
+
+            applyAnalyticsTranslations();
+            loadAnalytics();
+
+            document.getElementById("year-select").addEventListener("change", loadAnalytics);
+            document.getElementById("region-select").addEventListener("change", loadAnalytics);
+            document.getElementById("month-select").addEventListener("change", loadAnalytics);
+            document.getElementById("metric-select").addEventListener("change", loadAnalytics);
+
+            langSelect.addEventListener("change", function () {
+                localStorage.setItem("language", this.value);
+                localStorage.setItem("lang", this.value);
+
+                applyAnalyticsTranslations();
+                loadAnalytics();
+            });
+        });
+    </script>
+
+    <script src="/static/main/js/translate.js"></script>
+
+</body>
+
+</html>
